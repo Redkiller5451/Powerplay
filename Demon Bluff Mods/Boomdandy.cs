@@ -40,14 +40,14 @@ namespace Demon_Bluff_Mods
                 victim = list1[randomIndex1];
 
                 victim.KillByDemon(charRef);
-                victim.statuses.statuses.Add(ECharacterStatus.KilledByEvil);
-                victim.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, victim);
+                victim.statuses.AddStatus(Kills.grenadierKill, charRef);
+                victim.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 list1.Remove(victim);
                 int randomIndex2 = UnityEngine.Random.Range(0, list1.Count);
                 victim = list1[randomIndex2];
-                victim.statuses.statuses.Add(ECharacterStatus.KilledByEvil);
+                victim.statuses.AddStatus(Kills.grenadierKill, charRef);
                 victim.KillByDemon(charRef);
-                victim.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, victim);
+                victim.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 if (!isRoundOver() || SpecificRequirements())
                 {
                     health.Damage(2);

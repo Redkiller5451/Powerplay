@@ -47,7 +47,7 @@ public class Amnesiac : Role
             int randomize = UnityEngine.Random.RandomRangeInt(0, possibleTPOWs.Count);
             Role chosenTPOW = possibleTPOWs[randomize];
 
-            MelonLogger.Msg($"[LOG] Amnesiac chose ability {randomize}");
+           // MelonLogger.Msg($"[LOG] Amnesiac chose ability {randomize}");
             charRef.role = chosenTPOW;
         }
     }
@@ -58,7 +58,7 @@ public class Amnesiac : Role
         if (trigger == ETriggerPhase.Day)
         {
 
-            MelonLogger.Msg($"[LOG] Fake Amnesiac ping");
+            //MelonLogger.Msg($"[LOG] Fake Amnesiac ping");
             Il2CppSystem.Collections.Generic.List<Role> possibleTPOWs = new();
             //This is such a janky fix but it works so f- it
             charRef.bluff.picking = true;
@@ -75,7 +75,7 @@ public class Amnesiac : Role
             int randomize = UnityEngine.Random.RandomRangeInt(0, possibleTPOWs.Count);
             Role chosenTPOW = possibleTPOWs[randomize];
 
-            MelonLogger.Msg($"[LOG] Fake Amnesiac chose ability {randomize}");
+            //MelonLogger.Msg($"[LOG] Fake Amnesiac chose ability {randomize}");
             charRef.bluffRole = chosenTPOW;
         }
     }

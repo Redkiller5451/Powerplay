@@ -1,4 +1,4 @@
-﻿using Il2Cpp;
+﻿/*using Il2Cpp;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppInterop.Runtime.InteropTypes;
 using Il2CppSoftMasking.Samples;
@@ -66,4 +66,4 @@ public class VillagerSpectre : Role
     {
         return null;
     }
-}
+}*/

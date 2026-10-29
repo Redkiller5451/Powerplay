@@ -30,26 +30,21 @@ public class Huntress : Role
     public override ActedInfo GetInfo(Character charRef)
     {
         Il2CppSystem.Collections.Generic.List<Character> list1 = (Gameplay.CurrentCharacters);
-        Il2CppSystem.Collections.Generic.List<Character> list2 = Characters.Instance.FilterAliveCharacters(list1);
-        list2 = Characters.Instance.FilterAlignmentCharacters(list2, EAlignment.Evil);
-        list1 = Characters.Instance.FilterCharacterContainsStatus(list1, ECharacterStatus.MessedUpByEvil);
-        list1 = Characters.Instance.FilterOutStatus(list1, ECharacterStatus.KilledByEvil);
-        ActedInfo actedInfo;
-        if (list1.Count > 0)
+        list1 = Characters.Instance.FilterAliveCharacters(list1);
+        list1 = Characters.Instance.FilterCharacterHasGameplayStatus(list1);
+        if (list1.Count == 0 || Main.StupidPairingSolution.characterAndStatusesPairs.Count == 0)
         {
-            int randomIndex = UnityEngine.Random.Range(0, list1.Count);
-            Character random = list1[randomIndex];
-            int randomIndex2 = UnityEngine.Random.Range(0, list2.Count);
-            Character random2 = list2[randomIndex2];
-            actedInfo = new ActedInfo($"I have tracked #{random2.id} to #{random.id}'s house!", null);
+            return new ActedInfo("I couldn't track anyone");
         }
         else
         {
-            actedInfo = new ActedInfo($"I couldn't track anyone.", null);
+            Character randomChar = list1[UnityEngine.Random.Range(0, list1.Count)];
+            Character afflicter = Main.StupidPairingSolution.GetSourceRandom(randomChar);
+            Il2CppSystem.Collections.Generic.List<Character> list2 = new();
+            list2.Add(randomChar);
+            list2.Add(afflicter);
+            return new ActedInfo($"I tracked #{afflicter.id} to #{randomChar.id}");
         }
-
-
-            return actedInfo;
     }
     public override ActedInfo GetBluffInfo(Character charRef)
     {
@@ -58,6 +53,7 @@ public class Huntress : Role
         list2 = Characters.Instance.FilterAlignmentCharacters(list2, EAlignment.Good);
         list2.Remove(charRef);
         list1 = Characters.Instance.FilterOutStatus(list1, ECharacterStatus.KilledByEvil);
+        list1.Remove(charRef);
         ActedInfo actedInfo;
         if (list1.Count > 0)
         {

@@ -41,6 +41,59 @@ public static class TargetClassExtensions2
 
         return filteredList;
     }
+    public static Il2CppSystem.Collections.Generic.List<Character> FilterCharacterContainsStatuses(this Characters instance, Il2CppSystem.Collections.Generic.List<Character> allChars, Il2CppSystem.Collections.Generic.List<ECharacterStatus> status)
+    {
+        Il2CppSystem.Collections.Generic.List<Character> filteredList = new Il2CppSystem.Collections.Generic.List<Character>();
+        // You can now access public members of the instance
+        foreach (Character character in allChars)
+        {
+            foreach(ECharacterStatus status1 in status)
+                if (character.statuses.Contains(status1))
+                {
+                    filteredList.Add(character);
+                    break;
+                }
+                    
+        }
+
+        return filteredList;
+    }
+    public static Il2CppSystem.Collections.Generic.List<Character> FilterCharacterHasAStatus(this Characters instance, Il2CppSystem.Collections.Generic.List<Character> allChars)
+    {
+        Il2CppSystem.Collections.Generic.List<Character> filteredList = new Il2CppSystem.Collections.Generic.List<Character>();
+        // You can now access public members of the instance
+        foreach (Character character in allChars)
+        {
+          
+                if (character.statuses.statuses.Count>0)
+                {
+                    filteredList.Add(character);
+               
+                }
+
+        }
+
+        return filteredList;
+    }
+    public static Il2CppSystem.Collections.Generic.List<Character> FilterCharacterHasGameplayStatus(
+        this Characters instance, Il2CppSystem.Collections.Generic.List<Character> allChars)
+    {   SharedMethods s = new SharedMethods();
+        Il2CppSystem.Collections.Generic.List<Character> filteredList = new Il2CppSystem.Collections.Generic.List<Character>();
+        // You can now access public members of the instance
+        foreach (Character character in allChars)
+        {
+            foreach(ECharacterStatus characterStatus in character.statuses.statuses)
+            {
+                if (!s.isNotStatus(characterStatus)){
+                    filteredList.Add(character);
+                    break;
+                }
+            }
+
+        }
+
+        return filteredList;
+    }
     public static Il2CppSystem.Collections.Generic.List<Character> FilterOutCharacterType(this Characters instance, Il2CppSystem.Collections.Generic.List<Character> allChars, ECharacterType charType)
     {
         Il2CppSystem.Collections.Generic.List < Character > filteredList = new Il2CppSystem.Collections.Generic.List<Character> ();
@@ -73,6 +126,18 @@ public static class TargetClassExtensions2
         foreach (Character character in allChars)
         {
             if (character.dataRef.characterId == id)
+                filteredList.Add(character);
+        }
+
+        return filteredList;
+    }
+    public static Il2CppSystem.Collections.Generic.List<Character> FilterByRoles(this Characters instance, Il2CppSystem.Collections.Generic.List<Character> allChars, Il2CppSystem.Collections.Generic.List<string> id)
+    {
+        Il2CppSystem.Collections.Generic.List<Character> filteredList = new Il2CppSystem.Collections.Generic.List<Character>();
+        // You can now access public members of the instance
+        foreach (Character character in allChars)
+        {
+            if (id.Contains(character.dataRef.characterId))
                 filteredList.Add(character);
         }
 

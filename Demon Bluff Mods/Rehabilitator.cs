@@ -88,7 +88,11 @@ namespace Demon_Bluff_Mods
             }
             previousInts.Add(randomize);
             string newInfo = "";
-            if (randomize == 1)
+            if (randomize == 0)
+            {
+                newInfo += "Everyone is sober tonight!\n";
+            }
+            else if (randomize == 1)
             {
                 newInfo += "Only 1 revealed card is corrupted\n";
             }
@@ -104,25 +108,17 @@ namespace Demon_Bluff_Mods
         public override void Act(ETriggerPhase trigger, Character charRef)
         {
             if (charRef.GetState() == ECharacterState.Dead) return;
-            if (trigger == BluffsActivationAtNight.NightAct)
+            if (trigger == ETriggerPhase.Night)
             {
-                if (nightCount == 0)
-                {
-                    nightCount++;
-                    return;
-                }
                 nightCount++;
+                backupInfo.Add(GetInfo(charRef));
 
-                if (charRef.revealed)
-                {
+            }
+            if (trigger == BluffsActivationAtNight.NightAct && charRef.revealed)
+            {
+                onActed.Invoke(GetInfo(charRef));
+                onActed.Invoke(new ActedInfo(MakeInfo()));
 
-                    onActed.Invoke(GetInfo(charRef));
-                    onActed.Invoke(new ActedInfo(MakeInfo()));
-                }
-                else
-                {
-                    backupInfo.Add(GetInfo(charRef));
-                }
             }
             if (trigger == ETriggerPhase.Day)
             {

@@ -55,7 +55,7 @@ public class Gangster : MafiaMember
                 if(charToKill.state != ECharacterState.Dead)
                 {
                     charToKill.KillByDemon(charRef);
-                    charToKill.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
+                    charToKill.statuses.AddStatus(Kills.mafiaKill, charRef);
                     PlayerController.PlayerInfo.health.Damage(3);
                 }
             }

@@ -20,6 +20,20 @@ namespace Demon_Bluff_Mods;
 
 public class Main : MelonMod
 {
+
+    public static CharacterData warData = new CharacterData();
+    public static CustomScriptData warScriptData = new CustomScriptData();
+    public static int amountOfUsagesBerserker = 0;
+    public static CharacterData famine = new CharacterData();
+    public static CustomScriptData famineScriptData = new CustomScriptData();
+    public static int amountOfUsagesFarmer = 0;
+    public static CharacterData death = new CharacterData();
+    public static CustomScriptData deathScriptData = new CustomScriptData();
+    public static int amountOfUsagesSC = 0;
+    public static CharacterData pestilence = new CharacterData();
+    public static CustomScriptData pestScriptData = new CustomScriptData();
+    public static int amountOfUsagesScientist = 0;
+    public static StupidPairingSolution StupidPairingSolution = new StupidPairingSolution();
     public override void OnInitializeMelon()
     {
         
@@ -27,6 +41,7 @@ public class Main : MelonMod
         UniversalUtility.AddEnum<ECharacterType>("Neutral", (EAlignment)(150));
         UniversalUtility.AddEnum<EAlignment>("Weather", (EAlignment)(40));
         UniversalUtility.AddEnum<ECharacterType>("Weather", (EAlignment)(50));
+   
         try
         {
             base.HarmonyInstance.PatchAll(typeof(SimpleEnumPatcher));
@@ -127,6 +142,7 @@ public class Main : MelonMod
         ClassInjector.RegisterTypeInIl2Cpp<Crazed>();
         ClassInjector.RegisterTypeInIl2Cpp<Starspawn>();
         ClassInjector.RegisterTypeInIl2Cpp<Auditor>();
+        ClassInjector.RegisterTypeInIl2Cpp<Kitsune>();
         ClassInjector.RegisterTypeInIl2Cpp<God>();
 
         ClassInjector.RegisterTypeInIl2Cpp<Archmage>();
@@ -174,6 +190,7 @@ public class Main : MelonMod
         configCategory.CreateEntry("Court_Weight", 3, description: "How likely Court will be in-play. Any of these roles may be disabled by setting their weight to \"0\".");
         configCategory.CreateEntry("Auditor_Weight", 3, description: "How likely Auditor will be in-play. Any of these roles may be disabled by setting their weight to \"0\".");
         configCategory.CreateEntry("Starspawn_Weight", 3, description: "How likely Starspawn will be in-play. Any of these roles may be disabled by setting their weight to \"0\".");
+        configCategory.CreateEntry("Kitsune_Weight", 3, description: "How likely Kitsune will be in-play. Any of these roles may be disabled by setting their weight to \"0\".");
         configCategory.CreateEntry("FallenProphet_Weight", 1, description: "How likely Fallen Prophet will be in-play.");
         configCategory.SetFilePath(Path.Combine(MelonEnvironment.UserDataDirectory, "PowerplayConfig.cfg"));
         configCategory.SaveToFile();
@@ -433,14 +450,37 @@ public class Main : MelonMod
         psy.additionalFlavorTexts[0] = psy.flavorText;
         psy.gender = EGender.Female;
 
+        Il2Cpp.CharacterData spearman = new Il2Cpp.CharacterData();
+        spearman.role = new Spearman();
+        spearman.name = "Spearman";
+        spearman.characterName = "Spearman";
+        spearman.description = "I kill a card that afflicted a status on my neighbors.";
+        spearman.flavorText = "\"A rigorous postguard, knows when someone isn't feeling too hot and how do \"Deal with it\"\"";
+        spearman.hints = "If Truthful:\nIf none of my neighbors have a status, learn it.";
+        spearman.ifLies = "I kill a random Good Card.";
+        spearman.notes = "";
+        spearman.picking = false;
+        spearman.startingAlignment = EAlignment.Good;
+        spearman.type = ECharacterType.Villager;
+        spearman.abilityUsage = EAbilityUsage.Once;
+        spearman.bluffable = false;
+        spearman.characterId = "Spearman_POW";
+        spearman.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
+        spearman.cardBgColor = new Color(0.26f, 0.1519f, 0.3396f);
+        spearman.cardBorderColor = new Color(0.7133f, 0.339f, 0.8679f);
+        spearman.color = new Color(1f, 0.935f, 0.7302f);
+        spearman.additionalFlavorTexts = new Il2CppStringArray(1);
+        spearman.additionalFlavorTexts[0] = spearman.flavorText;
+        spearman.gender = EGender.Male;
+
         Il2Cpp.CharacterData tracker = new Il2Cpp.CharacterData();
         tracker.role = new Huntress();
         tracker.name = "Huntress";
         tracker.characterName = "Huntress";
-        tracker.description = "Learn an Evil that affected a Good card.\nI can't track kills.";
+        tracker.description = "Learn if a card affected another card.";
         tracker.flavorText = "\"The Hunter and her have a secret thing. \nThe entire town knows.\"";
         tracker.hints = "";
-        tracker.ifLies = "I point to a good card.";
+        tracker.ifLies = "I point to two random cards.";
         tracker.notes = "";
         tracker.picking = false;
         tracker.startingAlignment = EAlignment.Good;
@@ -641,6 +681,29 @@ public class Main : MelonMod
         sailor.additionalFlavorTexts = new Il2CppStringArray(1);
         sailor.additionalFlavorTexts[0] = sailor.flavorText;
         sailor.gender = EGender.Female;
+
+        Il2Cpp.CharacterData fighter = new Il2Cpp.CharacterData();
+        fighter.role = new Oracle2();
+        fighter.name = "Fighter";
+        fighter.characterName = "Fighter";
+        fighter.description = $"If my furthest card is a Minion, I kill it.";
+        fighter.flavorText = "\"He doesn't take nothing from noone.\nEspecially not lowly minions\"";
+        fighter.hints = "";
+        fighter.ifLies = $"I never kill";
+        fighter.notes = "";
+        fighter.picking = false;
+        fighter.startingAlignment = EAlignment.Good;
+        fighter.type = ECharacterType.Villager;
+        fighter.abilityUsage = EAbilityUsage.Once;
+        fighter.bluffable = true;
+        fighter.characterId = "Fighter_POW";
+        fighter.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
+        fighter.cardBgColor = new Color(0.26f, 0.1519f, 0.3396f);
+        fighter.cardBorderColor = new Color(0.7133f, 0.339f, 0.8679f);
+        fighter.color = new Color(1f, 0.935f, 0.7302f);
+        fighter.additionalFlavorTexts = new Il2CppStringArray(1);
+        fighter.additionalFlavorTexts[0] = fighter.flavorText;
+        fighter.gender = EGender.Male;
 
         Il2Cpp.CharacterData teaLady = new Il2Cpp.CharacterData();
         teaLady.role = new TeaLady();
@@ -964,32 +1027,6 @@ public class Main : MelonMod
         choirboy.color = new Color(1f, 0.935f, 0.7302f);
         choirboy.additionalFlavorTexts = new Il2CppStringArray(1);
         choirboy.additionalFlavorTexts[0] = official.flavorText; 
-        
-        Il2Cpp.CharacterData internalVillager = new Il2Cpp.CharacterData();
-        internalVillager.role = new VillagerSpectre();
-        internalVillager.name = "Not to be seen";
-        internalVillager.characterName = "Not to be seen";
-        internalVillager.description = "I am an Obscured card!";
-        internalVillager.flavorText = "";
-        internalVillager.hints = "";
-        internalVillager.ifLies = "";
-        internalVillager.notes = "";
-        internalVillager.picking = false;
-        internalVillager.startingAlignment = EAlignment.Good;
-        internalVillager.type = ECharacterType.Villager;
-        internalVillager.abilityUsage = EAbilityUsage.Once;
-        internalVillager.bluffable = false;
-        internalVillager.characterId = "WING_Dupery_VillagerSpectre";
-        internalVillager.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
-        internalVillager.cardBgColor = new Color(0.26f, 0.1519f, 0.3396f);
-        internalVillager.cardBorderColor = new Color(0.7133f, 0.339f, 0.8679f);
-        internalVillager.color = new Color(1f, 0.935f, 0.7302f);
-        internalVillager.additionalFlavorTexts = new Il2CppStringArray(1);
-        internalVillager.additionalFlavorTexts[0] = official.flavorText;
-
-   
-
-
 
         Il2Cpp.CharacterData rej = new Il2Cpp.CharacterData();
         rej.role = new Rejected();
@@ -1063,6 +1100,29 @@ public class Main : MelonMod
         amnesiac.additionalFlavorTexts[0] = amnesiac.flavorText;
         amnesiac.gender = EGender.Male;
 
+        Il2Cpp.CharacterData golem = new Il2Cpp.CharacterData();
+        golem.role = new Golem();
+        golem.name = "Golem";
+        golem.characterName = "Golem";
+        golem.description = $"<b>On Pick:</b>\nI kill the picked card if it's good, dealing 2 damage, and I don't if it's evil.\nOne Villager is immune to my kill.";
+        golem.flavorText = "\"GOLEM STRONG, GOLEM KILL\nGOLEM HELP!\"";
+        golem.hints = "";
+        golem.ifLies = $"I cannot kill at all.";
+        golem.notes = "";
+        golem.picking = true;
+        golem.startingAlignment = EAlignment.Good;
+        golem.type = ECharacterType.Outcast;
+        golem.abilityUsage = EAbilityUsage.Once;
+        golem.bluffable = true;
+        golem.characterId = "Golem_POW";
+        golem.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        golem.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        golem.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        golem.color = new Color(0.9659f, 1f, 0.4472f);
+        golem.additionalFlavorTexts = new Il2CppStringArray(1);
+        golem.additionalFlavorTexts[0] = golem.flavorText;
+        golem.gender = EGender.They;
+
         Il2Cpp.CharacterData indust = new Il2Cpp.CharacterData();
         indust.role = new Industrialist();
         indust.name = "Industrialist";
@@ -1109,28 +1169,6 @@ public class Main : MelonMod
         veteran.additionalFlavorTexts[0] = veteran.flavorText;
         veteran.gender = EGender.Male;
 
-       Il2Cpp.CharacterData jinx2 = new Il2Cpp.CharacterData();
-        jinx2.role = new Jinx();
-        jinx2.name = "Jinx";
-        jinx2.characterName = "Jinx";
-        jinx2.description = $"When revealed, I obscure a random unrevealed card.\nI disguise.";
-        jinx2.flavorText = "\"Hmmm, I don't think you need to be THAT thorough.\"";
-        jinx2.hints = $"";
-        jinx2.ifLies = $"I don't obscure any card";
-        jinx2.notes = "";
-        jinx2.picking = false;
-        jinx2.startingAlignment = EAlignment.Good;
-        jinx2.type = ECharacterType.Outcast;
-        jinx2.abilityUsage = EAbilityUsage.Once;
-        jinx2.bluffable = false;
-        jinx2.characterId = "WING_Dupery_Jinx";
-        jinx2.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
-        jinx2.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
-        jinx2.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
-        jinx2.color = new Color(0.9659f, 1f, 0.4472f);
-        jinx2.additionalFlavorTexts = new Il2CppStringArray(1);
-        jinx2.additionalFlavorTexts[0] = jinx2.flavorText;
-        jinx2.gender = EGender.Male;
 
         Il2Cpp.CharacterData vanished = new Il2Cpp.CharacterData();
         vanished.role = new Vanished();
@@ -1225,7 +1263,121 @@ public class Main : MelonMod
         goon.additionalFlavorTexts[0] = goon.flavorText;
         goon.gender = EGender.Male;
 
-        
+        Il2Cpp.CharacterData mirrorman = new Il2Cpp.CharacterData();
+        mirrorman.role = new Mirrorman();
+        mirrorman.name = "Mirrorman";
+        mirrorman.characterName = "Mirrorman";
+        mirrorman.description = $"When a card tries to use me for their info, the number used is their own.";
+        mirrorman.flavorText = "\"He thinks that looks lovely on you!\"";
+        mirrorman.hints = "If truthful:\nI don't change registration. For example, I will mess with the Empress, but leave the Hunter alone.!\nCredit to Weezil_with_Wifi for the idea!";
+        mirrorman.ifLies = "Information applies as normal.";
+        mirrorman.notes = "";
+        mirrorman.picking = false;
+        mirrorman.startingAlignment = EAlignment.Good;
+        mirrorman.type = ECharacterType.Outcast;
+        mirrorman.abilityUsage = EAbilityUsage.Once;
+        mirrorman.bluffable = true;
+        mirrorman.characterId = "Mirrorman_POW";
+        mirrorman.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        mirrorman.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        mirrorman.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        mirrorman.color = new Color(0.9659f, 1f, 0.4472f);
+        mirrorman.additionalFlavorTexts = new Il2CppStringArray(1);
+        mirrorman.additionalFlavorTexts[0] = mirrorman.flavorText;
+        mirrorman.gender = EGender.Male;
+
+        Il2Cpp.CharacterData sc = new Il2Cpp.CharacterData();
+        sc.role = new SoulCollector();
+        sc.name = "Soul Collector";
+        sc.characterName = "Soul Collector";
+        sc.description = $"<b>On Pick:</b>\nYou win!";
+        sc.flavorText = "\"Death comes for Demons and Villages alike.\nAnd he reaps it.\"";
+        sc.hints = "I am always truthful.\nUsing my ability could lead to unforseen consequences...";
+        sc.ifLies = "";
+        sc.notes = "";
+        sc.picking = true;
+        sc.startingAlignment = EAlignment.Good;
+        sc.type = ECharacterType.Outcast;
+        sc.abilityUsage = EAbilityUsage.Once;
+        sc.bluffable = false;
+        sc.characterId = "SoulCollector_POW";
+        sc.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        sc.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        sc.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        sc.color = new Color(0.9659f, 1f, 0.4472f);
+        sc.additionalFlavorTexts = new Il2CppStringArray(1);
+        sc.additionalFlavorTexts[0] = sc.flavorText;
+        sc.gender = EGender.Male;
+
+        Il2Cpp.CharacterData bers = new Il2Cpp.CharacterData();
+        bers.role = new Berserker();
+        bers.name = "Berserker";
+        bers.characterName = "Berserker";
+        bers.description = $"<b>On Pick:</b>\nI kill all Minions";
+        bers.flavorText = "\"His bloodlust is on your side...\nfor now\"";
+        bers.hints = "I am always truthful.\nUsing my ability could lead to unforseen consequences...";
+        bers.ifLies = "";
+        bers.notes = "";
+        bers.picking = true;
+        bers.startingAlignment = EAlignment.Good;
+        bers.type = ECharacterType.Outcast;
+        bers.abilityUsage = EAbilityUsage.Once;
+        bers.bluffable = false;
+        bers.characterId = "Berserker_POW";
+        bers.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        bers.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        bers.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        bers.color = new Color(0.9659f, 1f, 0.4472f);
+        bers.additionalFlavorTexts = new Il2CppStringArray(1);
+        bers.additionalFlavorTexts[0] = bers.flavorText;
+        bers.gender = EGender.Male;
+
+        Il2Cpp.CharacterData farmer = new Il2Cpp.CharacterData();
+        farmer.role = new Farmer();
+        farmer.name = "Farmer";
+        farmer.characterName = "Farmer";
+        farmer.description = $"<b>On Pick:</b>\nI give 20 max hp and fully heal you";
+        farmer.flavorText = "\"The field looks ripe... but there is always some uncertainty...\"";
+        farmer.hints = "I am always truthful.\nUsing my ability could lead to unforseen consequences...";
+        farmer.ifLies = "";
+        farmer.notes = "";
+        farmer.picking = true;
+        farmer.startingAlignment = EAlignment.Good;
+        farmer.type = ECharacterType.Outcast;
+        farmer.abilityUsage = EAbilityUsage.Once;
+        farmer.bluffable = false;
+        farmer.characterId = "Farmer_POW";
+        farmer.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        farmer.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        farmer.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        farmer.color = new Color(0.9659f, 1f, 0.4472f);
+        farmer.additionalFlavorTexts = new Il2CppStringArray(1);
+        farmer.additionalFlavorTexts[0] = farmer.flavorText;
+        farmer.gender = EGender.Male;
+
+        Il2Cpp.CharacterData scientist = new Il2Cpp.CharacterData();
+        scientist.role = new Scientist();
+        scientist.name = "Scientist";
+        scientist.characterName = "Scientist";
+        scientist.description = $"<b>On Pick:</b>\nLearn each lying card. I bypass misregistration.";
+        scientist.flavorText = "\"Is studying corruption intensily. TOO intensily\"";
+        scientist.hints = "I am always truthful.\nUsing my ability could lead to unforseen consequences...";
+        scientist.ifLies = "";
+        scientist.notes = "";
+        scientist.picking = true;
+        scientist.startingAlignment = EAlignment.Good;
+        scientist.type = ECharacterType.Outcast;
+        scientist.abilityUsage = EAbilityUsage.Once;
+        scientist.bluffable = false;
+        scientist.characterId = "Scientist_POW";
+        scientist.artBgColor = new Color(0.3679f, 0.2014f, 0.1541f);
+        scientist.cardBgColor = new Color(0.102f, 0.0667f, 0.0392f);
+        scientist.cardBorderColor = new Color(0.7843f, 0.6471f, 0f);
+        scientist.color = new Color(0.9659f, 1f, 0.4472f);
+        scientist.additionalFlavorTexts = new Il2CppStringArray(1);
+        scientist.additionalFlavorTexts[0] = farmer.flavorText;
+        scientist.gender = EGender.Male;
+
 
         Il2Cpp.CharacterData doom = new Il2Cpp.CharacterData();
         doom.role = new Doomsayer();
@@ -1598,34 +1750,6 @@ public class Main : MelonMod
         butcher.additionalFlavorTexts[0] = butcher.flavorText;
         butcher.gender = EGender.Male;
 
-
-
-       Il2Cpp.CharacterData specter = new Il2Cpp.CharacterData();
-        specter.role = new Spectre();
-        specter.name = "Spectre";
-        specter.characterName = "Spectre";
-        specter.description = $"I obscure one non-Outcast role hiding its name, appearance, and information. Numbers are not obscured." +
-            $"\nI lie and disguise.";
-        specter.flavorText = "\"Do you believe in ghosts? No?\nWell, you might want to change your mind.\"";
-        specter.hints = "";
-        specter.ifLies = "";
-        specter.notes = "This is NOT a permanent edition to Powerplay, obvious by how differently it looks to other Minions." +
-            "\nThis and the Jinx will be transfered over to Dupery Bluff.";
-        specter.picking = false;
-        specter.startingAlignment = EAlignment.Evil;
-        specter.type = ECharacterType.Minion;
-        specter.abilityUsage = EAbilityUsage.Once;
-        specter.bluffable = false;
-        specter.characterId = "WING_Dupery_Spectre";
-        specter.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
-        specter.cardBgColor = new Color(0.0941f, 0.0431f, 0.0431f);
-        specter.cardBorderColor = new Color(0.8196f, 0.0f, 0.0275f);
-        specter.color = new Color(0.8510f, 0.4549f, 0.0f);
-        specter.additionalFlavorTexts = new Il2CppStringArray(1);
-        specter.additionalFlavorTexts[0] = specter.flavorText;
-        specter.gender = EGender.Male;
-
-
         Il2Cpp.CharacterData gTwin = new Il2Cpp.CharacterData();
         gTwin.role = new GoodTwin();
         gTwin.name = "Good Twin";
@@ -1654,7 +1778,7 @@ public class Main : MelonMod
         eTwin.role = new EvilTwin();
         eTwin.name = "Evil Twin";
         eTwin.characterName = "Evil Twin";
-        eTwin.description = $"<b>Setup</b>: \nI turn a random Villager into the {roleColour("GoodMinion")}Good Twin</color>. \nI disguise as the {roleColour("GoodMinion")}Good Twin</color> and point at her";
+        eTwin.description = $"<b>Game Start</b>:\nI turn a random Villager into the {roleColour("GoodMinion")}Good Twin</color>. \nI disguise as the {roleColour("GoodMinion")}Good Twin</color> and point at her";
         eTwin.flavorText = "\"It's the other one I swear!\"";
         eTwin.hints = customHint("Keyword", "Setup");
         eTwin.ifLies = "";
@@ -1837,13 +1961,39 @@ public class Main : MelonMod
         vortox.gender = EGender.Male;
         vortox.additionalPossibleCharacters = MakeAddedCharacters(0, 2, 0, 0);
 
-        Il2Cpp.CharacterData pestilence = new Il2Cpp.CharacterData();
+        Il2Cpp.CharacterData kitsune = new Il2Cpp.CharacterData();
+        kitsune.role = new Kitsune();
+        kitsune.name = "Kitsune";
+        kitsune.characterName = "Kitsune";
+        kitsune.description = $"<b>On Roundstart</b>:\nOne card is Flawed and has a 50% to be Corrupted.\n<b>At Night</b>:\nOne unrevealed card is flawed has a 50% chance to be Corrupted.\n" +
+            $"My disguise is flawed.\nI lie and disguise.";
+        kitsune.flavorText = "\"Beware the one who misguides unweary travelers.\"";
+        kitsune.hints = "";
+        kitsune.ifLies = "";
+        kitsune.notes = "";
+        kitsune.picking = false;
+        kitsune.startingAlignment = EAlignment.Evil;
+        kitsune.type = ECharacterType.Demon;
+        kitsune.abilityUsage = Il2Cpp.EAbilityUsage.Once;
+        kitsune.bluffable = false;
+        kitsune.characterId = "Kitsune_POW";
+        kitsune.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
+        kitsune.cardBgColor = new Color(0.0941f, 0.0431f, 0.0431f);
+        kitsune.cardBorderColor = new Color(0.8196f, 0.0f, 0.0275f);
+        kitsune.color = new Color(1f, 0.3804f, 0.3804f);
+        nightPhase.nightCharactersOrder.Add(kitsune);
+        kitsune.additionalFlavorTexts = new Il2CppStringArray(1);
+        kitsune.additionalFlavorTexts[0] = kitsune.flavorText;
+        kitsune.gender = EGender.Female;
+       
+
+        pestilence = new Il2Cpp.CharacterData();
         pestilence.role = new Pestilence();
         pestilence.name = "Pestilence";
         pestilence.characterName = "Pestilence";
         pestilence.description = $"Every Villager has a 80% chance of being Corrupted.\n<b>At Night</b>: I kill all revealed {formattedKeyText("Damage")} cards, dealing 1 damage each.";
         pestilence.flavorText = "\"I came to look upon it with unutterable loathing,\n and to flee silently from its odious presence, as from the breath of a pestilence. \n - Edgar Allen Poe\"";
-        pestilence.hints = "One card is Immune, meaning they cannot be corrupted";
+        pestilence.hints = "One card is Immune, meaning they cannot be corrupted\nI only appear if your distrust of the town poisons the well.";
         pestilence.ifLies = "";
         pestilence.notes = "";
         pestilence.picking = false;
@@ -1861,13 +2011,13 @@ public class Main : MelonMod
         pestilence.additionalFlavorTexts[0] = pestilence.flavorText;
         pestilence.gender = EGender.Male;
 
-        Il2Cpp.CharacterData famine = new Il2Cpp.CharacterData();
+        famine = new Il2Cpp.CharacterData();
         famine.role = new Famine();
         famine.name = "Famine";
         famine.characterName = "Famine";
         famine.description = $"5 Good cards become {formattedKeyText("Starved")}.\n<b>When Executed</b>:\nI kill all revealed {formattedKeyText("Starved")} cards, dealing 2 {formattedKeyText("Damage")} each.";
         famine.flavorText = "\"They that die by famine die by inches.\n -Matthew Henry\"";
-        famine.hints = "";
+        famine.hints = "I only appear if you decide to take the food away.";
         famine.ifLies = "";
         famine.notes = "";
         famine.picking = false;
@@ -1884,37 +2034,37 @@ public class Main : MelonMod
         famine.additionalFlavorTexts[0] = famine.flavorText;
         famine.gender = EGender.Male;
 
-        Il2Cpp.CharacterData war = new Il2Cpp.CharacterData();
-        war.role = new War();
-        war.name = "War";
-        war.characterName = "War";
-        war.description = $"<b>At Night</b>:\n I kill 2 cards, dealing 2 {formattedKeyText("Damage")}. \n Outcasts and Minions are far more abundant.";
-        war.flavorText = "\"I came.\nI saw.\nI conquered. \n - Julius Ceasar\"";
-        war.hints = "";
-        war.ifLies = "";
-        war.notes = "";
-        war.picking = false;
-        war.startingAlignment = EAlignment.Evil;
-        war.type = ECharacterType.Demon;
-        war.abilityUsage = Il2Cpp.EAbilityUsage.Once;
-        war.bluffable = false;
-        war.characterId = "War_POW";
-        war.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
-        war.cardBgColor = new Color(0.0941f, 0.0431f, 0.0431f);
-        war.cardBorderColor = new Color(0.8196f, 0.0f, 0.0275f);
-        war.color = new Color(1f, 0.3804f, 0.3804f);
-        nightPhase.nightCharactersOrder.Add(war);
-        war.additionalFlavorTexts = new Il2CppStringArray(1);
-        war.additionalFlavorTexts[0] = war.flavorText;
-        war.gender = EGender.Male;
+        warData = new Il2Cpp.CharacterData();
+        warData.role = new War();
+        warData.name = "War";
+        warData.characterName = "War";
+        warData.description = $"<b>At Night</b>:\n I kill 2 cards, dealing 2 {formattedKeyText("Damage")}. \n Outcasts and Minions are far more abundant.";
+        warData.flavorText = "\"I came.\nI saw.\nI conquered. \n - Julius Ceasar\"";
+        warData.hints = "I only appear after you overdo it on your bloodlust.";
+        warData.ifLies = "";
+        warData.notes = "";
+        warData.picking = false;
+        warData.startingAlignment = EAlignment.Evil;
+        warData.type = ECharacterType.Demon;
+        warData.abilityUsage = Il2Cpp.EAbilityUsage.Once;
+        warData.bluffable = false;
+        warData.characterId = "War_POW";
+        warData.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
+        warData.cardBgColor = new Color(0.0941f, 0.0431f, 0.0431f);
+        warData.cardBorderColor = new Color(0.8196f, 0.0f, 0.0275f);
+        warData.color = new Color(1f, 0.3804f, 0.3804f);
+        nightPhase.nightCharactersOrder.Add(warData);
+        warData.additionalFlavorTexts = new Il2CppStringArray(1);
+        warData.additionalFlavorTexts[0] = warData.flavorText;
+        warData.gender = EGender.Male;
 
-        Il2Cpp.CharacterData death = new Il2Cpp.CharacterData();
+        death = new Il2Cpp.CharacterData();
         death.role = new Death();
         death.name = "Death";
         death.characterName = "Death";
-        death.description = "You have one day.\nBest of luck.";
+        death.description = "You have one day.\nBest of luck.\nHe cannot hide.";
         death.flavorText = "\"I have become Death, Destroyer of Worlds\n - J. Robert Oppenheimer\"";
-        death.hints = "One thing: Death cannot hide.";
+        death.hints = "I am the judgement of your sins, your sloth and your greed.";
         death.ifLies = "";
         death.notes = "";
         death.picking = false;
@@ -2131,6 +2281,7 @@ public class Main : MelonMod
         spoke.color = new Color(0.8902f, 0.0902f, 0.451f);
         spoke.additionalFlavorTexts = new Il2CppStringArray(1);
         spoke.additionalFlavorTexts[0] = spoke.flavorText;
+        nightPhase.nightCharactersOrder.Add(spoke);
         spoke.additionalPossibleCharacters = MakeAddedCharacters(0, 1, 0, 0);
         spoke.gender = EGender.Male;
 
@@ -2258,6 +2409,32 @@ public class Main : MelonMod
         wildling.additionalFlavorTexts = new Il2CppStringArray(1);
         wildling.additionalFlavorTexts[0] = wildling.flavorText;
         wildling.gender = EGender.Female;
+
+        Il2Cpp.CharacterData illu = new Il2Cpp.CharacterData();
+        illu.role = new Illusionist();
+        illu.name = "Magician";
+        illu.characterName = "Magician";
+        illu.description = $"<b>At Night</b>:\nI might trigger a Phantasm.\nPhantasm makes the following 4 cards register as the opposite Truthfullness.\nI lie and disguise.";
+        illu.flavorText = "\"Here to see his magic show?\nHe'll show you his favorite trick.\"";
+        illu.hints = customHint("Alignment Hint", "Covenant Follower");
+        illu.ifLies = "";
+        illu.notes = "";
+        illu.picking = false;
+
+        illu.startingAlignment = EAlignment.Evil;
+        illu.type = ECharacterType.Minion;
+
+        illu.abilityUsage = EAbilityUsage.Once;
+        illu.bluffable = false;
+        illu.characterId = "Magician_POW";
+        illu.artBgColor = new Color(0.541f, 0.224f, 0.659f);
+        illu.cardBgColor = new Color(0.0941f, 0.0431f, 0.0431f);
+        illu.cardBorderColor = new Color(0.51f, 0.173f, 0.612f);
+        illu.color = new Color(0.455f, 0.129f, 0.541f);
+        nightPhase.nightCharactersOrder.Add(illu);
+        illu.additionalFlavorTexts = new Il2CppStringArray(1);
+        illu.additionalFlavorTexts[0] = illu.flavorText;
+        illu.gender = EGender.Male;
 
         Il2Cpp.CharacterData conjurer = new Il2Cpp.CharacterData();
         conjurer.role = new Conjurer();
@@ -2674,8 +2851,30 @@ public class Main : MelonMod
         starScript.characterCounts = starCounterList;
         starScriptData.scriptInfo = starScript;
 
+        CustomScriptData kitsuneScriptData = new CustomScriptData();
+        kitsuneScriptData.name = "Kitsune_1";
+        ScriptInfo kitsuneScript = new ScriptInfo();
+        Il2CppSystem.Collections.Generic.List<CharacterData> kitsuneList = new Il2CppSystem.Collections.Generic.List<CharacterData>();
+        kitsuneList.Add(kitsune);
+        kitsuneScript.mustInclude = kitsuneList;
+        kitsuneScript.startingDemons = kitsuneList;
+        kitsuneScript.startingTownsfolks = ProjectContext.Instance.gameData.advancedAscension.possibleScriptsData[0].scriptInfo.startingTownsfolks;
+        kitsuneScript.startingOutsiders = ProjectContext.Instance.gameData.advancedAscension.possibleScriptsData[0].scriptInfo.startingOutsiders;
+        kitsuneScript.startingMinions = ProjectContext.Instance.gameData.advancedAscension.possibleScriptsData[0].scriptInfo.startingMinions;
+        CharactersCount kitsuneCounter1 = setCharacterCount(5, 2, 1, 1);
+        CharactersCount kitsuneCounter2 = setCharacterCount(5, 1, 1, 1);
+        CharactersCount kitsuneCounter3 = setCharacterCount(6, 2, 1, 1);
+        CharactersCount kitsuneCounter4 = setCharacterCount(7, 2, 2, 1);
+        Il2CppSystem.Collections.Generic.List<CharactersCount> kitsuneCounterList = new Il2CppSystem.Collections.Generic.List<CharactersCount>();
+        kitsuneCounterList.Add(kitsuneCounter1);
+        kitsuneCounterList.Add(kitsuneCounter2);
+        kitsuneCounterList.Add(kitsuneCounter3);
+        kitsuneCounterList.Add(kitsuneCounter4);
+        kitsuneScript.characterCounts = kitsuneCounterList;
+        kitsuneScriptData.scriptInfo = kitsuneScript;
+
         //Code taken from theCaldoMod, the Dependency
-        CustomScriptData deathScriptData = new CustomScriptData();
+        deathScriptData = new CustomScriptData();
         deathScriptData.name = "Death_1";
         ScriptInfo deathScript = new ScriptInfo();
         Il2CppSystem.Collections.Generic.List<CharacterData> deathList = new Il2CppSystem.Collections.Generic.List<CharacterData>();
@@ -2695,11 +2894,11 @@ public class Main : MelonMod
 
 
 
-        CustomScriptData warScriptData = new CustomScriptData();
+        warScriptData = new CustomScriptData();
         warScriptData.name = "War_1";
         ScriptInfo warScript = new ScriptInfo();
         Il2CppSystem.Collections.Generic.List<CharacterData> warList = new Il2CppSystem.Collections.Generic.List<CharacterData>();
-        warList.Add(war);
+        warList.Add(warData);
         warScript.mustInclude = warList;
         warScript.startingDemons = warList;
         warScript.startingTownsfolks = ProjectContext.Instance.gameData.advancedAscension.possibleScriptsData[0].scriptInfo.startingTownsfolks;
@@ -2718,7 +2917,7 @@ public class Main : MelonMod
         warScript.characterCounts = warCounterList;
         warScriptData.scriptInfo = warScript;
 
-        CustomScriptData famineScriptData = new CustomScriptData();
+        famineScriptData = new CustomScriptData();
         famineScriptData.name = "Famine_1";
         ScriptInfo famineScript = new ScriptInfo();
         Il2CppSystem.Collections.Generic.List<CharacterData> famineList = new Il2CppSystem.Collections.Generic.List<CharacterData>();
@@ -2738,7 +2937,7 @@ public class Main : MelonMod
         famineScript.characterCounts = famineCounterList;
         famineScriptData.scriptInfo = famineScript;
 
-        CustomScriptData pestScriptData = new CustomScriptData();
+        pestScriptData = new CustomScriptData();
         pestScriptData.name = "Pest_1";
         ScriptInfo pestScript = new ScriptInfo();
         Il2CppSystem.Collections.Generic.List<CharacterData> pestList = new Il2CppSystem.Collections.Generic.List<CharacterData>();
@@ -2868,18 +3067,24 @@ public class Main : MelonMod
         godScript.characterCounts = godCounterList;
         GodScriptData.scriptInfo = godScript;
 
+        MelonLogger.Msg("Triggered Ascension");
         AscensionsData advancedAscension = ProjectContext.Instance.gameData.advancedAscension;
         
-        addDemon(advancedAscension, death, "Baa_Difficult", "Death_1", deathScriptData, configCategory.GetEntry<int>("Death_Weight").Value);
-        addDemon(advancedAscension, war, "Baa_Difficult", "War_1", warScriptData, configCategory.GetEntry<int>("War_Weight").Value);
-        addDemon(advancedAscension, famine, "Baa_Difficult", "Famine_1", famineScriptData, configCategory.GetEntry<int>("Famine_Weight").Value);
-       addDemon(advancedAscension, pestilence, "Baa_Difficult", "Pest_1", pestScriptData, configCategory.GetEntry<int>("Pestilence_Weight").Value);
+        //addDemon(advancedAscension, death, "Baa_Difficult", "Death_1", deathScriptData, configCategory.GetEntry<int>("Death_Weight").Value);
+      /*
+            MelonLogger.Msg("WAR IS HERE!");
+            addDemon(advancedAscension, war, "Baa_Difficult", "War_1", warScriptData, configCategory.GetEntry<int>("War_Weight").Value);
+        */
+
+        //addDemon(advancedAscension, famine, "Baa_Difficult", "Famine_1", famineScriptData, configCategory.GetEntry<int>("Famine_Weight").Value);
+      // addDemon(advancedAscension, pestilence, "Baa_Difficult", "Pest_1", pestScriptData, configCategory.GetEntry<int>("Pestilence_Weight").Value);
         addDemon(advancedAscension, vortox, "Baa_Difficult", "Vortox_1", vortoxScriptData, configCategory.GetEntry<int>("Vortox_Weight").Value);
        addDemon(advancedAscension, crazed, "Baa_Difficult", "Crazed_1", crazedScriptData, configCategory.GetEntry<int>("Crazed_Weight").Value);
         addDemon(advancedAscension, audi, "Baa_Difficult", "Auditor_1", audiScriptData, configCategory.GetEntry<int>("Auditor_Weight").Value);
         addDemon(advancedAscension, court, "Baa_Difficult", "Court_1", courtScriptData, configCategory.GetEntry<int>("Court_Weight").Value);
         addDemon(advancedAscension, star, "Baa_Difficult", "Starspawn_1", starScriptData, configCategory.GetEntry<int>("Starspawn_Weight").Value);
-       if (configCategory.GetEntry<bool>("AllowMafia").Value)
+        addDemon(advancedAscension, kitsune, "Baa_Difficult", "Kitsune_1", kitsuneScriptData, configCategory.GetEntry<int>("Kitsune_Weight").Value);
+        if (configCategory.GetEntry<bool>("AllowMafia").Value)
         {
             addDemon(advancedAscension, gf2, "Baa_Difficult", "Godfather_1", GodfatherScriptData, configCategory.GetEntry<int>("Godfather_Weight").Value);
             addDemon(advancedAscension, mafio, "Baa_Difficult", "Mafioso_1", MafiosoScriptData, configCategory.GetEntry<int>("Mafioso_Weight").Value);
@@ -2893,8 +3098,9 @@ public class Main : MelonMod
 
         foreach (CustomScriptData scriptData in advancedAscension.possibleScriptsData)
         {
+
             ScriptInfo script = scriptData.scriptInfo;
-           addRole(script.startingTownsfolks, official);
+           /*addRole(script.startingTownsfolks, official);
            int randomAmountOfPilgrim = UnityEngine.Random.Range(1, 5);
             int count = 0;
             while (count <= randomAmountOfPilgrim)
@@ -2914,22 +3120,25 @@ public class Main : MelonMod
               addRole(script.startingTownsfolks, newsman);
               addRole(script.startingTownsfolks, teaLady);
               addRole(script.startingTownsfolks, washerwoman);
-             addRole(script.startingTownsfolks, alice);
+            
 
              addRole(script.startingTownsfolks, knowItAll);
                 addRole(script.startingTownsfolks, marksman);
               addRole(script.startingTownsfolks, fisherman);
                addRole(script.startingTownsfolks, coroner); 
               addRole(script.startingTownsfolks, seer);
-              addRole(script.startingTownsfolks, tracker);
-              addRole(script.startingTownsfolks, spy);
+              addRole(script.startingTownsfolks, tracker); 
+            addRole(script.startingTownsfolks, alice);
+             addRole(script.startingTownsfolks, spy);
 
               addRole(script.startingTownsfolks, invest);
               addRole(script.startingTownsfolks, sher);
               addRole(script.startingTownsfolks, lookout);
               addRole(script.startingTownsfolks, psy);
              addRole(script.startingTownsfolks, crus);
-             addRole(script.startingTownsfolks, rehab);
+             addRole(script.startingTownsfolks, rehab);*/
+            addRole(script.startingTownsfolks, fighter);
+            //addRole(script.startingTownsfolks, spearman);
 
             int randomAmountOfOutlier = UnityEngine.Random.Range(1,4);
             int count2 = 0;
@@ -2938,7 +3147,7 @@ public class Main : MelonMod
                 addRole(script.startingOutsiders, rej);
                 count2++;
             }
-                addRole(script.startingOutsiders, jinx2);
+            addRole(script.startingOutsiders, golem);
              addRole(script.startingOutsiders, veteran);
            addRole(script.startingOutsiders, tav);
            addRole(script.startingOutsiders, vanished);
@@ -2948,6 +3157,7 @@ public class Main : MelonMod
             addRole(script.startingOutsiders, indust);
            addRole(script.startingOutsiders, goon); 
           addRole(script.startingOutsiders, snakeCharmer);
+            addRole(script.startingOutsiders, mirrorman);
             if (configCategory.GetEntry<bool>("AllowNeutral").Value)
             {
 
@@ -2962,8 +3172,26 @@ public class Main : MelonMod
                 addRole(script.startingOutsiders, psycho);
                 addRole(script.startingMinions, traveler);
             }
+            if (configCategory.GetEntry<int>("War_Weight").Value > 0)
+            { 
+                addRole(script.startingOutsiders, bers);
+            }
+            if (configCategory.GetEntry<int>("Famine_Weight").Value > 0)
+            {
+               
+                addRole(script.startingOutsiders, farmer);
+            }
+            if (configCategory.GetEntry<int>("Death_Weight").Value > 0)
+            {
+               
+                addRole(script.startingOutsiders, sc);
+            }
+            if (configCategory.GetEntry<int>("Pestilence_Weight").Value > 0)
+            {
+
+                addRole(script.startingOutsiders, scientist);
+            }
             addRole(script.startingMinions, counterfeiter);
-           addRole(script.startingMinions, specter);
             addRole(script.startingMinions, cerenovus);
             addRole(script.startingMinions, devilsAdvocate);
             addRole(script.startingMinions, boomdandy);
@@ -3023,6 +3251,7 @@ public class Main : MelonMod
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", teaLady);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", medu);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", parent);
+        Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", golem);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", crazed);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", conjurer);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", jinx);
@@ -3034,7 +3263,6 @@ public class Main : MelonMod
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", indust);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", goon);
         Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", dW);
-        Characters.Instance.startGameActOrder = insertAfterAct("Alchemist", specter);
         Characters.Instance.startGameActOrder = InsertAtEndOfActOrder(snakeCharmer);
 
 
@@ -3054,7 +3282,6 @@ public class Main : MelonMod
         list.Add(data);
     }
     public Il2Cpp.CharacterData[] allDatas = System.Array.Empty<Il2Cpp.CharacterData>();
-    private TextMeshProUGUI gameTextComponent = null;
     public override void OnUpdate()
     {
         if (allDatas.Length == 0)
@@ -3070,7 +3297,8 @@ public class Main : MelonMod
                 }
             }
         }
-        if (Statics.charactersArray.Length == 0)
+       
+            if (Statics.charactersArray.Length == 0)
         {
             var loadedCharList = Resources.FindObjectsOfTypeAll(Il2CppType.Of<CharacterData>());
             if (loadedCharList != null)
@@ -3703,10 +3931,6 @@ public class Main : MelonMod
                                      "\n- Turned into Covenant by the Archmage" +
                                      "\n- Turned into Mafia by the Godfather</size>";
                 MelonLogger.Msg($"Patched Witness. New description: {allDatas[i].hints}");
-            }
-            if (allDatas[i].picking || allDatas[i].characterName == "Amnesiac")
-            {
-                allDatas[i].hints =  allDatas[i].hints + customHint("Keyword", "Visitor");
             }
             if (maleCharacters.Contains(allDatas[i].characterName)) allDatas[i].gender = EGender.Male;
             if (femaleCharacters.Contains(allDatas[i].characterName)) allDatas[i].gender = EGender.Female;

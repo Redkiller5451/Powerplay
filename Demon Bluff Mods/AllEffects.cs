@@ -115,7 +115,7 @@ namespace Demon_Bluff_Mods
                     if (__instance.statuses.statuses.Contains(Jinxed.jinxed))
                     {
                         __instance.KillByDemon(__instance);
-                        __instance.statuses.AddStatus(ECharacterStatus.KilledByEvil, __instance);
+                        __instance.statuses.AddStatus(Kills.mafiaKill, __instance);
                     }
                 }
 
@@ -134,6 +134,11 @@ namespace Demon_Bluff_Mods
             }
         }
     }
+    public static class Illusioned
+        {
+            public static ECharacterStatus illusioned = (ECharacterStatus)211;
+
+        }
     public static class Poisoned
     {
         public static ECharacterStatus poisoned = (ECharacterStatus)231;
@@ -150,13 +155,14 @@ namespace Demon_Bluff_Mods
                         unrevealedCharacters = Characters.Instance.FilterAlignmentCharacters(unrevealedCharacters, EAlignment.Good);
                         Character targetChar = unrevealedCharacters[UnityEngine.Random.RandomRangeInt(0, unrevealedCharacters.Count)];
                         targetChar.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, __instance);
-                        targetChar.statuses.AddStatus(ECharacterStatus.KilledByEvil, __instance);
+                        targetChar.statuses.AddStatus(Kills.powdermakerKill, __instance);
                         targetChar.KillByDemon(__instance);
                     }
                 }
 
             }
         }
+        
         [HarmonyLib.HarmonyPatch(typeof(Character), nameof(Character.KillByDemon))]
         public class PoisonedAction2
         {
@@ -348,22 +354,6 @@ namespace Demon_Bluff_Mods
             }
         }
     }
-    public static class Jailed
-    {
-        public static ECharacterStatus jailed = (ECharacterStatus)290;
-        [HarmonyPatch(typeof(Character), nameof(Character.Act))]
-        public static class BecomeJailed
-        {
-            public static bool Prefix(Character __instance, ETriggerPhase trigger)
-            {
-                if (__instance.statuses.Contains(jailed) && (trigger == ETriggerPhase.Night || trigger == ETriggerPhase.AfterRoundStart || trigger == ETriggerPhase.Start))
-                {
-                    return false;
-                }
-                return true;
-            }
-        }
-    }
 
     public static class Rbed
     {
@@ -461,16 +451,22 @@ namespace Demon_Bluff_Mods
             public static ECharacterStatus Fortify = (ECharacterStatus)352;
 
         }
+    public static class Flawed
+    {
+        public static ECharacterStatus Flaw = (ECharacterStatus)353;
+
+    }
     // This is taken straight from Skill Cycler. 
     public static class Muddling
     {
         public static ECharacterStatus hiddenStatus = (ECharacterStatus)271;
+        public static ECharacterStatus hiddenStatusMafia = (ECharacterStatus)272;
         [HarmonyPatch(typeof(Character), nameof(Character.RevealAllReal))]
         public static class pvt
         {
             public static void Postfix(Character __instance)
             {
-                if (__instance.statuses.Contains(hiddenStatus))
+                if (__instance.statuses.Contains(hiddenStatus)|| __instance.statuses.Contains(hiddenStatusMafia))
                 {
                     if (__instance.bluff) __instance.chName.text = __instance.bluff.name.ToUpper();
                     else __instance.chName.text = __instance.dataRef.name.ToUpper();
@@ -483,7 +479,7 @@ namespace Demon_Bluff_Mods
         {
             public static bool Prefix(Character __instance)
             {
-                if (__instance.statuses.Contains(hiddenStatus))
+                if (__instance.statuses.Contains(hiddenStatus) || __instance.statuses.Contains(hiddenStatusMafia))
                 {
                     if (__instance.bluff) __instance.chName.text = __instance.bluff.name.ToUpper();
                     else __instance.chName.text = __instance.dataRef.name.ToUpper();
@@ -498,7 +494,8 @@ namespace Demon_Bluff_Mods
             [HarmonyPriority(Priority.Last)]
             public static void Postfix(Character __instance)
             {
-                if (__instance.statuses.Contains(hiddenStatus) && !Characters.Instance.FilterAliveCharacters(Gameplay.CurrentCharacters).Contains(__instance))
+                if ((__instance.statuses.Contains(hiddenStatus) || __instance.statuses.Contains(hiddenStatusMafia))
+                    && !Characters.Instance.FilterAliveCharacters(Gameplay.CurrentCharacters).Contains(__instance))
                 {
                     HintInfo info = new HintInfo();
                     info.text = "True Role's ability text is hidden.";

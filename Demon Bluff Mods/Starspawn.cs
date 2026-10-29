@@ -78,7 +78,7 @@ public class Starspawn : Demon
 
             foreach (Character character in list2)
             {
-                character.statuses.AddStatus(UO.UnknownObstacle, character);
+                character.statuses.AddStatus(UO.UnknownObstacle, charRef);
             }
 
         }

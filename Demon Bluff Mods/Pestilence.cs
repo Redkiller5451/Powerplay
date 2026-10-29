@@ -54,7 +54,7 @@ public class Pestilence : Demon
         list1 = Characters.Instance.FilterCharacterType(list1, ECharacterType.Villager);
         int randomIndex = UnityEngine.Random.Range(0, list1.Count);
         Character random = list1[randomIndex];
-        random.statuses.statuses.Add(Immune.immune);
+        random.statuses.AddStatus(Immune.immune, charRef);
         random.statuses.AddResistance(ECharacterStatus.Corrupted, random);
     }
     public override void Act(ETriggerPhase trigger, Character charRef)
@@ -70,7 +70,7 @@ public class Pestilence : Demon
                 int randomIndex = UnityEngine.Random.Range(0,4);
                 if(randomIndex < 3)
                {
-                    character.statuses.statuses.Add(ECharacterStatus.Corrupted);
+                    character.statuses.AddStatus(ECharacterStatus.Corrupted, charRef);
                     character.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 }
             }
@@ -88,7 +88,7 @@ public class Pestilence : Demon
             list1 = Characters.Instance.FilterAliveCharacters(list1);
             foreach (Character character in list1)
             {
-                character.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
+                character.statuses.AddStatus(Kills.pestilenceKill, charRef);
                 character.KillByDemon(charRef);
                 if (character.dataRef.picking)
                 {

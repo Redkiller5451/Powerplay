@@ -2,11 +2,6 @@
 using Il2CppInterop.Runtime.Injection;
 using Il2CppInterop.Runtime.InteropTypes;
 using MelonLoader;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Demon_Bluff_Mods
 {
@@ -14,7 +9,6 @@ namespace Demon_Bluff_Mods
     public class Sheriff : Role
     {
         public List<string> info = new List<string>();
-        int nightCount = 0;
         Il2CppSystem.Collections.Generic.List<Character> searchedChars = new();
         public override Il2CppSystem.Collections.Generic.List<SpecialRule> GetRules()
         {
@@ -58,19 +52,15 @@ namespace Demon_Bluff_Mods
         }
         public override void Act(ETriggerPhase trigger, Character charRef)
         {
-            if (trigger == BluffsActivationAtNight.NightAct)
+            if (trigger == ETriggerPhase.Night)
             {
                 MelonLogger.Msg($"The {charRef.dataRef.name} triggered Constable");
-                if (nightCount == 0) {
-                    nightCount++;
-                    return;
-                        }
                 if (charRef.state == ECharacterState.Dead) return;
                 Il2CppSystem.Collections.Generic.List<Character> currentChars = (Gameplay.CurrentCharacters);
                 Il2CppSystem.Collections.Generic.List<Character> list1 = new();
                 foreach (Character c in currentChars)
                 {
-                    if(!searchedChars.Contains(c))
+                    if (!searchedChars.Contains(c))
                         list1.Add(c);
                 }
                 list1.Remove(charRef);
@@ -91,11 +81,10 @@ namespace Demon_Bluff_Mods
                 {
                     info.Add($"#{random.id} seems innocent!\n");
                 }
-                    if (charRef.revealed)
-                    {
-
-                        onActed.Invoke(GetInfo(charRef));
-                    }
+            }
+            if (charRef.revealed && trigger == BluffsActivationAtNight.NightAct)
+            {
+                onActed.Invoke(GetInfo(charRef));
             }
             if (trigger == ETriggerPhase.Day)
             {
@@ -108,11 +97,6 @@ namespace Demon_Bluff_Mods
             if (trigger == BluffsActivationAtNight.NightAct)
             {
                 MelonLogger.Msg($"The {charRef.dataRef.name} triggered Fake Constable");
-                if (nightCount == 0 && charRef.alignment == EAlignment.Good)
-                {
-                    nightCount++;
-                    return;
-                }
                 if (charRef.state == ECharacterState.Dead) return;
                 Il2CppSystem.Collections.Generic.List<Character> currentChars = (Gameplay.CurrentCharacters);
                 Il2CppSystem.Collections.Generic.List<Character> list1 = new();

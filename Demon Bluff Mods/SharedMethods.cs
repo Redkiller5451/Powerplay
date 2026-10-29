@@ -88,30 +88,91 @@ namespace Demon_Bluff_Mods
         }
         public bool isNotStatus(ECharacterStatus status)
         {
-            Il2CppSystem.Collections.Generic.List<ECharacterStatus> invalidStatuses = new Il2CppSystem.Collections.Generic.List<ECharacterStatus>();
+            Il2CppSystem.Collections.Generic.List<ECharacterStatus> validStatuses = new Il2CppSystem.Collections.Generic.List<ECharacterStatus>();
+            validStatuses.Add(ECharacterStatus.Corrupted); validStatuses.Add(ECharacterStatus.Silenced);
+            validStatuses.Add(UO.UnknownObstacle); validStatuses.Add(Rbed.roleblocked);
+            validStatuses.Add(Mad.mad2); validStatuses.Add(Dreamweaved.Dreamweave);
+            validStatuses.Add(Poisoned.poisoned); validStatuses.Add(Jinxed.jinxed);
+            validStatuses.Add(Obscured.Obscure); validStatuses.Add(Protected.protect);
+            validStatuses.Add(Swapped.swapped); validStatuses.Add(Illusioned.illusioned);
+            validStatuses.Add(Starved.starved); validStatuses.Add(Muddling.hiddenStatus);
+            validStatuses.Add((ECharacterStatus)873); validStatuses.Add((ECharacterStatus)911);
+            validStatuses.Add((ECharacterStatus)878); validStatuses.Add((ECharacterStatus)881);
+            validStatuses.Add((ECharacterStatus)879); validStatuses.Add((ECharacterStatus)918919);
+            validStatuses.Add((ECharacterStatus)968); validStatuses.Add((ECharacterStatus)1615919151);
+            validStatuses.Add((ECharacterStatus)314); validStatuses.Add((ECharacterStatus)313);
+            validStatuses.Add((ECharacterStatus)1615919000);
 
-                invalidStatuses.Add((ECharacterStatus)901) ; invalidStatuses.Add((ECharacterStatus)902) ;
-                invalidStatuses.Add((ECharacterStatus)903) ; invalidStatuses.Add((ECharacterStatus)904) ;
-                invalidStatuses.Add((ECharacterStatus)918918) ; invalidStatuses.Add((ECharacterStatus)82113114) ;
-                invalidStatuses.Add((ECharacterStatus)1618119) ; invalidStatuses.Add((ECharacterStatus)2051879715) ;
-                invalidStatuses.Add((ECharacterStatus)2051879522) ; invalidStatuses.Add((ECharacterStatus)2114495619) ;
-                invalidStatuses.Add((ECharacterStatus)2114495161) ; invalidStatuses.Add((ECharacterStatus)2114495239) ;
-                invalidStatuses.Add((ECharacterStatus)1201) ; invalidStatuses.Add((ECharacterStatus)1202) ;
-                invalidStatuses.Add((ECharacterStatus)1203) ; invalidStatuses.Add((ECharacterStatus)1204) ;
-                invalidStatuses.Add((ECharacterStatus)874) ; invalidStatuses.Add((ECharacterStatus)876) ;
-                invalidStatuses.Add((ECharacterStatus)879) ; invalidStatuses.Add((ECharacterStatus)882) ;
-                invalidStatuses.Add((ECharacterStatus)197) ; invalidStatuses.Add((ECharacterStatus)3001);
-            invalidStatuses.Add((ECharacterStatus)318251620) ; invalidStatuses.Add(SailorPing.sailorPing) ;
-                invalidStatuses.Add((ECharacterStatus.HealthyBluff)) ; invalidStatuses.Add((ECharacterStatus.AppearDisguised)) ;
-                invalidStatuses.Add((ECharacterStatus.AppearHonest)) ; invalidStatuses.Add((ECharacterStatus.AppearLying)) ;
-                invalidStatuses.Add((ECharacterStatus.AppearTruthfull)) ; invalidStatuses.Add((ECharacterStatus.BrokenAbility)) ;
-                invalidStatuses.Add((ECharacterStatus.HealthyBluff)) ; invalidStatuses.Add((ECharacterStatus.UnkillableByDemon)) ;
-                invalidStatuses.Add((ECharacterStatus.WorkingAbility)) ; invalidStatuses.Add((ECharacterStatus.NoDamage)) ;
-                invalidStatuses.Add((ECharacterStatus.Lying)) ; invalidStatuses.Add((MadVictim.madVictim));
-            invalidStatuses.Add(Audited.audited); invalidStatuses.Add(Sacrifice.sacrifice);
-            invalidStatuses.Add(HangTarget.hangtarget); invalidStatuses.Add(StarspawnCheck.starspawnCheck);
-            invalidStatuses.Add(Dueled.dueled); invalidStatuses.Add(NecroWielder.Necronomicon); 
-            return invalidStatuses.Contains(status) ;
+            return !validStatuses.Contains(status) ;
+        }
+        public Il2CppSystem.Collections.Generic.List<String> EvilStatusGivers()
+        {
+            Il2CppSystem.Collections.Generic.List<string> list = new Il2CppSystem.Collections.Generic.List<string>();
+            list.Add("Poisoner_64796285"); list.Add("WING_Dupery_Idol");
+            list.Add("WING_Dupery_Kingpin"); list.Add("WING_Dupery_Poisoner");
+            list.Add("Snake Charmer_WING"); list.Add("Mendaverte_WING");
+            list.Add("Saboteur_WING");list.Add("Infestation_scm"); 
+            list.Add("Lleech_LRZH"); list.Add("Pooka_13445289");
+            list.Add("TwinDemon_WING");list.Add("TwinDemonTwin_WING");
+            list.Add("TwinDemonTriplet_WING");
+            list.Add("Auditor_POW"); list.Add("Pestilence_POW");
+
+            list.Add("Manipulator_POW"); list.Add("Fracture_scm");
+            list.Add("Influencer_POW");  list.Add("Guardian_scm");
+            list.Add("Slanderer_scm"); list.Add("Accuser_scm");
+            list.Add("Baffler_scm"); list.Add("Influencer_POW");
+            list.Add("Crazed_POW");list.Add("Fracture_scm"); 
+
+            list.Add("Brewer_POW");
+            
+            list.Add("VoodooMaster_POW");list.Add("Wraith_LRZH");
+            
+            list.Add("Medusa_POW");list.Add("Kitsune_POW");
+            list.Add("Starspawn_POW");
+            
+            list.Add("Bootlegger_POW"); list.Add("Dreamweaver_POW");
+            
+            return list;
+
+        }
+        public Il2CppSystem.Collections.Generic.List<String> EvilStatusGiversSpecific(string kindOfStatus)
+        {
+            Il2CppSystem.Collections.Generic.List<string> list = new Il2CppSystem.Collections.Generic.List<string>();
+            if (kindOfStatus == "Corruption")
+            {
+                list.Add("Poisoner_64796285"); list.Add("WING_Dupery_Idol");
+                list.Add("WING_Dupery_Kingpin"); list.Add("WING_Dupery_Poisoner");
+                list.Add("Snake Charmer_WING"); list.Add("Mendaverte_WING");
+                list.Add("Saboteur_WING"); list.Add("Infestation_scm");
+                list.Add("Lleech_LRZH"); list.Add("Pooka_13445289");
+                list.Add("TwinDemon_WING"); list.Add("TwinDemonTwin_WING");
+                list.Add("TwinDemonTriplet_WING");
+                list.Add("Auditor_POW"); list.Add("Pestilence_POW");
+                list.Add("Brewer_POW");
+            }
+            else if (kindOfStatus == "Register")
+            {
+                list.Add("Manipulator_POW"); list.Add("Fracture_scm");
+                list.Add("Influencer_POW"); list.Add("Guardian_scm");
+                list.Add("Slanderer_scm"); list.Add("Accuser_scm");
+                list.Add("Baffler_scm"); list.Add("Influencer_POW");
+                list.Add("Crazed_POW"); list.Add("Fracture_scm");
+                list.Add("Brewer_POW");
+            }
+
+            else if (kindOfStatus == "Block")
+            {
+                list.Add("VoodooMaster_POW"); list.Add("Wraith_LRZH");
+                list.Add("Bootlegger_POW"); list.Add("Brewer_POW");
+                list.Add("Starspawn_POW");
+            }
+            else
+            {
+                list.Add("Medusa_POW"); list.Add("Kitsune_POW");
+                list.Add("Dreamweaver_POW");
+            }
+            return list;
+
         }
     }
 }

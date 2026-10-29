@@ -32,7 +32,7 @@ namespace Demon_Bluff_Mods
                 Il2CppSystem.Collections.Generic.List<Character> list1 = (Gameplay.CurrentCharacters);
                 list1 = Characters.Instance.FilterRealCharacterType(list1, ECharacterType.Villager);
                 int randomIndex = UnityEngine.Random.Range(0, list1.Count);
-                list1[randomIndex].statuses.AddStatus(UO.UnknownObstacle, list1[randomIndex]);
+                list1[randomIndex].statuses.AddStatus(UO.UnknownObstacle, charRef);
                 list1[randomIndex].statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
             }
 

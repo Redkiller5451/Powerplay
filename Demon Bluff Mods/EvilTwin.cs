@@ -51,8 +51,7 @@ namespace Demon_Bluff_Mods
                     for (int j = 0; j < loadedCharList.Length; j++)
                     {
                         allDatas[j] = loadedCharList[j]!.Cast<CharacterData>();
-                        random.statuses.AddStatus(ECharacterStatus.AlteredCharacter, charRef);
-                        random.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
+                        
                     }
                 }
                 for (int j = 0; j < allDatas.Length; j++)
@@ -65,9 +64,10 @@ namespace Demon_Bluff_Mods
                         }
                     }
                 }
-              
-                random.statuses.AddStatus(ECharacterStatus.AppearTruthfull, random);
-                random.statuses.AddStatus(ECharacterStatus.HealthyBluff, random);
+                random.statuses.AddStatus(ECharacterStatus.AlteredCharacter, charRef);
+                random.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
+                random.statuses.AddStatus(ECharacterStatus.AppearTruthfull, charRef);
+                random.statuses.AddStatus(ECharacterStatus.HealthyBluff, charRef);
             }
         }
         public override CharacterData GetBluffIfAble(Character charRef)

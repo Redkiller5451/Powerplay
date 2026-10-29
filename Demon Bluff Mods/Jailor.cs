@@ -36,7 +36,7 @@ public class Jailor : Role
     }
     public override ActedInfo GetBluffInfo(Character charRef)
     {
-        return new ActedInfo("");
+        return new ActedInfo("I am corrupted");
     }
     private Il2CppSystem.Action action1;
     private Il2CppSystem.Action action2;

@@ -27,6 +27,7 @@ namespace Demon_Bluff_Mods
             foreach (Character c in Gameplay.CurrentCharacters)
             {
                 c.Act(NightAct);
+        
             }
         }
         private static int getRulesCall;

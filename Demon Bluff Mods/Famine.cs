@@ -1,8 +1,9 @@
-﻿using Il2Cpp;
-using HarmonyLib;
+﻿using HarmonyLib;
+using Il2Cpp;
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppInterop.Runtime.InteropTypes;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppSystem;
 using MelonLoader;
 using System;
@@ -42,7 +43,7 @@ public class Famine : Demon
     }
     public override void Act(ETriggerPhase trigger, Character charRef)
     {
-
+       
         //CODE STEALING: credit to TheCaldo
         if (trigger == ETriggerPhase.AfterRoundStart)
         {

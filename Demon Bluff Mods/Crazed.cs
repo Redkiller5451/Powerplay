@@ -52,7 +52,7 @@ public class Crazed : Demon
             foreach (Character c in allChars)
             {
                 MelonLogger.Msg($"#{c.id} is now mad");
-                c.statuses.statuses.Add(Mad.mad2);
+                c.statuses.AddStatus(Mad.mad2, charRef);
                 c.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
             }
         }

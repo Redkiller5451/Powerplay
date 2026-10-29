@@ -18,11 +18,14 @@ public class Crusader : Role
     public static Character lastPicker;
     public Crusader() : base(ClassInjector.DerivedConstructorPointer<Crusader>())
     {
+        fortifiedChar = new Character();
+        lastPicker = new Character();
         ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
     }
     public Crusader(System.IntPtr ptr) : base(ptr)
     {
-
+        fortifiedChar = new Character();
+        lastPicker = new Character();
     }
     public override string Description
     {
@@ -53,8 +56,8 @@ public class Crusader : Role
                 list1 = Characters.Instance.FilterRealCharacterType(list1, ECharacterType.Villager);
                 list1.Remove(charRef);
                 Character fortified = list1[UnityEngine.Random.Range(0, list1.Count)];
-                fortified.statuses.statuses.Add(Protected.protect);
-                fortified.statuses.statuses.Add(Fortified.Fortify);
+                fortified.statuses.AddStatus(Protected.protect, charRef);
+                fortified.statuses.AddStatus(Fortified.Fortify, charRef);
                 fortifiedChar = fortified;
             }
 

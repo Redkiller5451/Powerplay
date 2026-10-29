@@ -37,7 +37,9 @@ namespace Demon_Bluff_Mods
             possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, ECharacterStatus.UnkillableByDemon);
             possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, Hexed.Hex);
             if (possibleCharacters.Count <= 0) { return; }
-            Characters.Instance.GetRandomAliveCharacter(possibleCharacters).KillByDemon(demonRef);
+            Character chara = Characters.Instance.GetRandomAliveCharacter(possibleCharacters);
+            chara.KillByDemon(demonRef);
+            chara.statuses.AddStatus(Kills.bookKill, demonRef);
         }
         public void KillRandom(Character demonRef)
         {
@@ -47,7 +49,9 @@ namespace Demon_Bluff_Mods
             possibleCharacters = Characters.Instance.FilterHiddenCharacters(possibleCharacters);
             possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, ECharacterStatus.UnkillableByDemon);
             if (possibleCharacters.Count == 0) { return; }
-            Characters.Instance.GetRandomAliveCharacter(possibleCharacters).KillByDemon(demonRef);
+            Character chara = Characters.Instance.GetRandomAliveCharacter(possibleCharacters);
+            chara.KillByDemon(demonRef);
+            chara.statuses.AddStatus(Kills.bookKill, demonRef);
         }
         public bool IsBookHolder(Character charRef)
         {

@@ -2,6 +2,7 @@
 using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppInterop.Runtime.InteropTypes;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Il2CppSystem;
 using MelonLoader;
 using System;
@@ -49,6 +50,7 @@ public class Death : Demon
   
     public override void Act(ETriggerPhase trigger, Character charRef)
     {
+  
         if (trigger == ETriggerPhase.AfterRoundStart)
         {
             Il2CppSystem.Collections.Generic.List<Character> list1 = (Gameplay.CurrentCharacters);
@@ -70,7 +72,7 @@ public class Death : Demon
             health.Damage(10);
             foreach (Character character in list1)
             {
-                character.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
+                character.statuses.AddStatus(Kills.deathKill, charRef);
                 character.KillByDemon(charRef);
             }
 

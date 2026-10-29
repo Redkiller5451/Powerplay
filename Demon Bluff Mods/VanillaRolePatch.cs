@@ -29,6 +29,7 @@ public static class VanillaPatch
     {
         public static void Postfix(ObjectivesUI __instance)
         {
+            bool Kitsune = false;
             bool Medusa = false;
             bool Mafia = false;
             foreach (Character c in Gameplay.CurrentCharacters)
@@ -37,12 +38,16 @@ public static class VanillaPatch
                 {
                     Medusa = true;
                 }
+                if (c.dataRef.characterId == "Kitsune_POW")
+                {
+                    Kitsune = true;
+                }
                 if (c.dataRef.characterId == "Godfather2_POW" || c.dataRef.characterId == "Mafioso_POW")
                 {
                     Mafia = true;
                 }
             }
-            if (!Medusa && !Mafia) return;
+            if (!Kitsune && !Medusa && !Mafia) return;
             int minions = Gameplay.CurrentScript.minion;
             int demons = Gameplay.CurrentScript.demon;
             var deadCharacters = Gameplay.DeadCharacters;
@@ -109,7 +114,7 @@ public static class VanillaPatch
     public static void DisableHealthView()
     {
         GameObject[] objects = Resources.FindObjectsOfTypeAll<GameObject>();
-        if (CheckForMedusa() || CheckForMafia())
+        if (CheckForKitsune() || CheckForMedusa() || CheckForMafia())
         {
             foreach (GameObject obj in objects)
             {
@@ -125,7 +130,7 @@ public static class VanillaPatch
     {
         public static void Postfix(DisguiseIcon __instance)
         {
-            if (__instance != null && (CheckForMedusa() || CheckForMafia()))
+            if (__instance != null && (CheckForKitsune() || CheckForMedusa() || CheckForMafia()))
             {
                 __instance.gameObject.SetActive(false);
             }
@@ -137,7 +142,7 @@ public static class VanillaPatch
         [HarmonyPostfix]
         public static void Postfix(HealthView __instance)
         {
-            if (__instance.text != null && (CheckForMedusa() || CheckForMafia()))
+            if (__instance.text != null && (CheckForKitsune() || CheckForMedusa() || CheckForMafia()))
             {
                 __instance.text.text = "?";
 
@@ -150,6 +155,18 @@ public static class VanillaPatch
             foreach (Character c in Gameplay.CurrentCharacters)
             {
                 if (c.dataRef.characterId == "Medusa_POW")
+                {
+                    return true;
+                }
+            }
+        return false;
+    }
+    public static bool CheckForKitsune()
+    {
+        if (Gameplay.CurrentCharacters != null)
+            foreach (Character c in Gameplay.CurrentCharacters)
+            {
+                if (c.dataRef.characterId == "Kitsune_POW")
                 {
                     return true;
                 }
@@ -197,17 +214,28 @@ public static class InfoViewPatch
         if (__instance == null)
             return;
         //This used ChatGPT unfortunately. I didnt know how to access ActedInfo from here.
-        if (__instance.statuses.statuses.Contains(Obscured.Obscure))
-        {
 
-            var original = __instance.onAboutToAct;
+           var original = __instance.onAboutToAct;
 
             System.Action<ActedInfo, ETriggerPhase> callback = (info, phase) =>
             {
+                List<string> numberString = new List<string>();
+                List<Character> characterAssociated = new List<Character>();
+                foreach (Character c in Gameplay.CurrentCharacters)
+                {
+                   // MelonLogger.Msg("Checking for Mirrorman");
+                    if(c.role is Mirrorman)
+                    {
+                       // MelonLogger.Msg("Found a Mirrorman");
+                        numberString.Add($"#{c.id}");
+                        characterAssociated.Add(c);
+                    }
+                }
                 ActedInfo aboutToActInfo = info;
                 if (aboutToActInfo != null)
                 {
-                    info.desc = obscureWords(info.desc);
+                   // MelonLogger.Msg("Replacing for the Mirrorman");
+                    info = changeNumber(info,numberString,characterAssociated,__instance);
                 }
                 original?.Invoke(info, phase);
             };
@@ -217,58 +245,35 @@ public static class InfoViewPatch
 
             _hooks[__instance] = converted;
             __instance.onAboutToAct = converted;
-
-         
-
-        }
-
     }
-    public static string obscureWords(string desc)
+    public static ActedInfo changeNumber(ActedInfo info, List<string> numberString, List<Character> characterAssociated, Character charRef)
     {
-        char[] allChars = desc.ToCharArray();
-        List<string> words = new List<string>();
-        foreach (char c in allChars)
+        if(numberString.Count() == 0)
         {
-            words.Add(c.ToString());
+            return info;
         }
-        List<string> nums = numbers();
-        for (int i = 0; i < words.Count; i++)
+        foreach (string s in numberString)
         {
-            if (!nums.Contains(words[i]))
+            if (info.desc.Contains(s)){
+                info.desc = info.desc.Replace(s, $"#{charRef.id}");
+            }
+            if (info.characters != null)
             {
-                words[i] = "-";
+                if (info.characters.Count > 0)
+                {
+                    foreach (Character c in characterAssociated)
+                    {
+                        if (info.characters.Contains(c))
+                        {
+                            int charIndex = info.characters.IndexOf(c);
+                            info.characters.RemoveAt(charIndex);
+                            info.characters.Insert(charIndex, charRef);
+                        }
+                    }
+                }
             }
         }
-        string newString = "";
-        foreach (string word in words)
-        {
-            newString += word;
-        }
-        return newString;
-    }
-    public static List<string> numbers()
-    {
-        List<string> nums = new List<string>();
-        nums.Add("0");
-        nums.Add("1");
-        nums.Add("2");
-        nums.Add("3");
-        nums.Add("4");
-        nums.Add("5");
-        nums.Add("6");
-        nums.Add("7");
-        nums.Add("8");
-        nums.Add("9");
-        nums.Add(":");
-        nums.Add(" ");
-        nums.Add(",");
-        nums.Add(".");
-        nums.Add("!");
-        nums.Add("?");
-        nums.Add("#");
-        nums.Add("\n");
-        nums.Add("\t");
-        return nums;
+        return info;
     }
 }
 [HarmonyPatch(typeof(Gameplay), "OnCharacterReveal")]
@@ -288,6 +293,39 @@ public static class w_AnyRevealPatch
         }
         return true;
     }
+
+}
+//THIS PATCH IS STUPID STUPID STUPID WHY DOES SOURCEREF ONLY SERVE TO LOG CRAP
+[HarmonyPatch(typeof(Gameplay), nameof(Gameplay.LoadCharacters))]
+    public static class forcingMyHand
+    {
+        [HarmonyPrefix]
+     public static void resetStatusChecker(Gameplay __instance)
+        {
+            MelonLogger.Msg("Begging it works");
+            Demon_Bluff_Mods.Main.StupidPairingSolution.characterAndStatusesPairs.Clear();
+        }
+
+    }
+
+
+
+[HarmonyPatch(typeof(CharacterStatuses), "AddStatus")]
+public static class addStatusPatch
+{
+    [HarmonyPrefix]
+    public static void addedStatus(CharacterStatuses __instance,ECharacterStatus newStatus, Character sourceRef, Character targetRef = null, bool messedByEvil = false)
+    {
+        if (sourceRef != null)
+        {
+            Demon_Bluff_Mods.Main.StupidPairingSolution.AddToPairs(__instance.refChar, newStatus, sourceRef);
+        }
+        else
+        {
+            Demon_Bluff_Mods.Main.StupidPairingSolution.AddToPairs(__instance.refChar, newStatus, __instance.refChar);
+        }
+    }
+
 }
 
 

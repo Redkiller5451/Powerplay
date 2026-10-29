@@ -25,199 +25,194 @@ namespace Demon_Bluff_Mods;
             {
                 if (value != null)
                 {
-                    if (value.Contains("Intoxicate"))
-                    {
-                        value = value.Replace(
-                            "Intoxicate",
-                            "<link=\"Intoxicate\"><color=#56A3FC>Intoxicate</color></link>"
-                        );
-                    }
-                    if (value.Contains("Intoxicated"))
-                    {
-                        value = value.Replace(
-                            "Intoxicated",
-                            "<link=\"Intoxicated\"><color=#56A3FC>Intoxicated</color></link>"
-                        );
-                    }
-                    if (value.Contains("Intoxicating"))
-                    {
-                        value = value.Replace(
-                            "Intoxicating",
-                            "<link=\"Intoxicating\"><color=#56A3FC>Intoxicating</color></link>"
-                        );
-                    }
-                    if (value.Contains("Jail"))
-                    {
-                        value = value.Replace(
-                            "Jail",
-                            "<link=\"Jail\"><color=#696969>Jail</color></link>"
-                        );
-                    }
-                    if (value.Contains("Jailed"))
-                    {
-                        value = value.Replace(
-                            "Jailed",
-                            "<link=\"Jailed\"><color=#696969>Jailed</color></link>"
-                        );
-                    }
-                    if (value.Contains("Jinx"))
-                    {
-                        value = value.Replace(
-                            "Jinx",
-                            "<link=\"Jinx\"><color=#AA41BF>Jinx</color></link>"
-                        );
-                    }
-                    if (value.Contains("Jinxed"))
-                    {
-                        value = value.Replace(
-                            "Jinxed",
-                            "<link=\"Jinxed\"><color=#AA41BF>Jinxed</color></link>"
-                        );
-                    }
-                    if (value.Contains("Mad"))
-                    {
-                        value = value.Replace(
-                            "Mad",
-                            "<link=\"Mad\"><color=#FF8000>Mad</color></link>"
-                        );
-                    }
-                    if (value.Contains("Protect"))
-                    {
-                        value = value.Replace(
-                            "Protect",
-                            "<link=\"Protect\"><color=#69D172>Protect</color></link>"
-                        );
+                Il2CppSystem.Collections.Generic.List<string> replaceCheckStrings = new();
+                Il2CppSystem.Collections.Generic.List<string> replaceReplacements = new();
+                Il2CppSystem.Collections.Generic.List<string> replaceReplacementLink = new();
+                Il2CppSystem.Collections.Generic.List<string> replaceColour = new();
+            replaceCheckStrings.Add("Intoxicated");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Intoxicating");
+            replaceReplacements.Add("Key1ing");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Intoxicate");
+            replaceReplacements.Add("Intoxicate");
+            replaceReplacementLink.Add("Intoxicate");
+            replaceColour.Add("56A3FC");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Intoxicated");
+            replaceReplacementLink.Add("Intoxicate");
+            replaceColour.Add("56A3FC");
+            replaceCheckStrings.Add("Key1ing");
+            replaceReplacements.Add("Intoxicating");
+            replaceReplacementLink.Add("Intoxicate");
+            replaceColour.Add("56A3FC");
 
-                    }
-                    if (value.Contains("Protected"))
-                    {
-                        value = value.Replace(
-                            "Protected",
-                            "<link=\"Protected\"><color=#69D172>Protected</color></link>"
-                        );
-                    }
-                    if (value.Contains("Hex"))
-                    {
-                        value = value.Replace(
-                            "Hex",
-                            "<link=\"Hex\"><color=#7E3A94>Hex</color></link>"
-                        );
-                    }
-                    if (value.Contains("Hexed"))
-                    {
-                        value = value.Replace(
-                            "Hexed",
-                            "<link=\"Hexed\"><color=#7E3A94>Hexed</color></link>"
-                        );
-                    }
-                    if (value.Contains("Starve"))
-                    {
-                        value = value.Replace(
-                            "Starve",
-                            "<link=\"Starve\"><color=#C20A0A>Starve</color></link>"
-                        );
-                    }
-                    if (value.Contains("Starved"))
-                    {
-                        value = value.Replace(
-                            "Starved",
-                            "<link=\"Starved\"><color=#C20A0A>Starved</color></link>"
-                        );
-                    }
-                    if (value.Contains("Block"))
-                    {
-                        value = value.Replace(
-                            "Block",
-                            "<link=\"Block\"><color=#33327A>Block</color></link>"
-                        );
-                    }
-                    if (value.Contains("Blocked"))
-                    {
-                        value = value.Replace(
-                            "Blocked",
-                            "<link=\"Blocked\"><color=#33327A>Blocked</color></link>"
-                        );
-                    }
-                    if (value.Contains("Badly Poison"))
-                    {
-                        value = value.Replace(
-                            "Badly Poison",
-                            "<link=\"Badly Poison\"><color=#AA41BF>Badly Poison</color></link>"
-                        );
-                    }
-                    if (value.Contains("Badly Poisoned"))
-                    {
-                        value = value.Replace(
-                            "Badly Poisoned",
-                            "<link=\"Badly Poisoned\"><color=#AA41BF>Badly Poisoned</color></link>"
-                        );
-                    }
-                    if (value.Contains("Necronomicon"))
-                    {
-                        value = value.Replace(
-                            "Necronomicon",
-                            "<link=\"Necronomicon\"><color=#DD02E0>Necronomicon</color></link>"
-                        );
-                    }
-            if (value.Contains("Visitor"))
+            replaceCheckStrings.Add("Jinxed");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Jinx");
+            replaceReplacements.Add("Jinx");
+            replaceReplacementLink.Add("Jinx");
+            replaceColour.Add("AA41BF");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Jinxed");
+            replaceReplacementLink.Add("Jinx");
+            replaceColour.Add("AA41BF");
+
+            replaceCheckStrings.Add("Madness");
+            replaceReplacements.Add("Key1ess");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Mad");
+            replaceReplacements.Add("Mad");
+            replaceReplacementLink.Add("Mad");
+            replaceColour.Add("FF8000");
+            replaceCheckStrings.Add("Key1ess");
+            replaceReplacements.Add("Madness");
+            replaceReplacementLink.Add("Mad");
+            replaceColour.Add("FF8000");
+
+            replaceCheckStrings.Add("Protected");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Protect");
+            replaceReplacements.Add("Protect");
+            replaceReplacementLink.Add("Protect");
+            replaceColour.Add("69D172");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Protected");
+            replaceReplacementLink.Add("Protect");
+            replaceColour.Add("69D172");
+
+            replaceCheckStrings.Add("Hexed");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Hex");
+            replaceReplacements.Add("Hex");
+            replaceReplacementLink.Add("Hex");
+            replaceColour.Add("7E3A94");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Hexed");
+            replaceReplacementLink.Add("Hex");
+            replaceColour.Add("7E3A94");
+
+            replaceCheckStrings.Add("Starved");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Starve");
+            replaceReplacements.Add("Starve");
+            replaceReplacementLink.Add("Starve");
+            replaceColour.Add("C20A0A");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Starved");
+            replaceReplacementLink.Add("Starve");
+            replaceColour.Add("C20A0A");
+
+            replaceCheckStrings.Add("Blocked");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Block");
+            replaceReplacements.Add("Block");
+            replaceReplacementLink.Add("Block");
+            replaceColour.Add("33327A");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Blocked");
+            replaceReplacementLink.Add("Block");
+            replaceColour.Add("33327A");
+
+            replaceCheckStrings.Add("Badly Poisoned");
+            replaceReplacements.Add("Key1ed");
+            replaceReplacementLink.Add("");
+            replaceColour.Add("");
+            replaceCheckStrings.Add("Badly Poison");
+            replaceReplacements.Add("Badly Poison");
+            replaceReplacementLink.Add("Badly Poison");
+            replaceColour.Add("AA41BF");
+            replaceCheckStrings.Add("Key1ed");
+            replaceReplacements.Add("Badly Poisoned");
+            replaceReplacementLink.Add("Badly Poison");
+            replaceColour.Add("AA41BF");
+
+            replaceCheckStrings.Add("Necronomicon");
+            replaceReplacements.Add("Necronomicon");
+            replaceReplacementLink.Add("Necronomicon");
+            replaceColour.Add("DD02E0");
+
+            replaceCheckStrings.Add("Visitor");
+            replaceReplacements.Add("Visitor");
+            replaceReplacementLink.Add("Visitor");
+            replaceColour.Add("9AC45A");
+
+            replaceCheckStrings.Add("Non-Visitor");
+            replaceReplacements.Add("Non-Visitor");
+            replaceReplacementLink.Add("Non-Visitor");
+            replaceColour.Add("C46C5A");
+
+            replaceCheckStrings.Add("Flawed");
+            replaceReplacements.Add("Flawed");
+            replaceReplacementLink.Add("Flawed");
+            replaceColour.Add("9E9882");
+
+            replaceCheckStrings.Add("Weather");
+            replaceReplacements.Add("Weather");
+            replaceReplacementLink.Add("Weather");
+            replaceColour.Add("FF7AE0");
+
+            replaceCheckStrings.Add("Neutral");
+            replaceReplacements.Add("Neutral");
+            replaceReplacementLink.Add("Neutral");
+            replaceColour.Add("8FA7B3");
+
+            replaceCheckStrings.Add("Mafia");
+            replaceReplacements.Add("Mafia");
+            replaceReplacementLink.Add("Mafia");
+            replaceColour.Add("C20051");
+
+            replaceCheckStrings.Add("Covenant");
+            replaceReplacements.Add("Covenant");
+            replaceReplacementLink.Add("Covenant");
+            replaceColour.Add("6B275D");
+
+            replaceCheckStrings.Add("Subtype");
+            replaceReplacements.Add("Subtype");
+            replaceReplacementLink.Add("Subtype");
+            replaceColour.Add("99ff99");
+
+
+
+
+
+            bool shouldReplaceColour = false;
+            bool shouldReplaceLink = false;
+            for (int i = 0; i < replaceCheckStrings.Count; i++)
             {
-                value = value.Replace(
-                    "Visitor",
-                    "<link=\"Visitor\"><color=#9AC45A>Visitor</color></link>"
-                );
+                //MelonLogger.Msg($"Replacing {replaceCheckStrings[i]} with {replaceReplacements[i]}");
+                shouldReplaceLink = (replaceReplacementLink[i] != "");
+                shouldReplaceColour = (replaceColour[i] != "");
+                string replacementValue = "";
+                if (shouldReplaceLink) replacementValue = $"<link=\"{replaceReplacementLink[i]}\">";
+                if (shouldReplaceColour) replacementValue += $"<color=#{replaceColour[i]}>";
+                replacementValue += $"{replaceReplacements[i]}";
+                if (shouldReplaceColour) replacementValue += $"</color>";
+                if (shouldReplaceLink) replacementValue += $"</link>";
+                if (value.Contains(replaceCheckStrings[i]))
+                {
+                    value = value.Replace(
+                            $"{replaceCheckStrings[i]}",
+                            $"{replacementValue.ToString()}"
+                        );
+                }
             }
-            if (value.Contains("Non-Visitor"))
-            {
-                value = value.Replace(
-                    "Non-Visitor",
-                    "<link=\"Non-Visitor\"><color=#C46C5A>Non-Visitor</color></link>"
-                );
-            }
-            if (value.Contains("Flawed"))
-                    {
-                value = value.Replace(
-                    "Flawed",
-                    "<link=\"Flawed\"><color=#9E9882>Flawed</color></link>"
-                     );
-                 }
-            if (value.Contains("Weather"))
-                    {
-                        value = value.Replace(
-                            "Weather",
-                            "<link=\"Weather\"><color=#FF7AE0>Weather</color></link>"
-                        );
-                    }
-                    if (value.Contains("Neutral"))
-                    {
-                        value = value.Replace(
-                            "Neutral",
-                            "<link=\"Neutral\"><color=#8FA7B3>Neutral</color></link>"
-                        );
-                    }
-                    if (value.Contains("Mafia"))
-                    {
-                        value = value.Replace(
-                            "Mafia",
-                            "<link=\"Mafia\"><color=#C20051>Mafia</color></link>"
-                        );
-                    }
-                    if (value.Contains("Covenant"))
-                    {
-                        value = value.Replace(
-                            "Covenant",
-                            "<link=\"Covenant\"><color=#6B275D>Covenant</color></link>"
-                        );
-                    }
-			if (value.Contains("Subtype"))
-			{
-				value = value.Replace(
-					"Subtype",
-					"<link=\"Subtype\"><color=#99ff99>Subtype</color></link>"
-				);
-			}
 
-
-			return value;
+            return value;
                 }
         return "WHOOPS";
             }
@@ -227,7 +222,7 @@ namespace Demon_Bluff_Mods;
         {
             static void Postfix(string linkID, ref TooltipInfo __result)
             {
-                if (linkID == "Intoxicate" || linkID =="Intoxicated" || linkID =="Intoxicating")
+                if (linkID == "Intoxicate")
                 {
                     __result = new TooltipInfo(
                         "Intoxicated characters cannot use their On-Pick abilities.\n Characters without on-pick abilities are unaffected.",
@@ -235,15 +230,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(86, 163, 252, 255)
                     );
                 }
-                if (linkID =="Jail" || linkID =="Jailed")
-                {
-                    __result = new TooltipInfo(
-                        "Jailed characters cannot use their On-Start, After Round Start or nightime abilities.",
-                        "Jailed",
-                        new Color32(105, 105, 105, 255)
-                    );
-                }
-                if (linkID =="Jinx" || linkID =="Jinxed")
+                if (linkID =="Jinx")
                 {
                     __result = new TooltipInfo(
                         "Jinxed characters die when revealed.",
@@ -259,7 +246,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(255, 128, 0, 255)
                     );
                 }
-                if (linkID =="Protect" || linkID =="Protected")
+                if (linkID =="Protect")
                 {
                     __result = new TooltipInfo(
                         "Protected characters are unable to be executed. They are also unable to be killed by the Demon.",
@@ -267,7 +254,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(105, 209, 114, 255)
                     );
                 }
-                if (linkID =="Hex" || linkID =="Hexed")
+                if (linkID == "Hex")
                 {
                     __result = new TooltipInfo(
                         "When all alive good cards are hexed, you lose.",
@@ -275,7 +262,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(126, 58, 148, 255)
                     );
                 }
-                if (linkID =="Starve" || linkID =="Starved")
+                if (linkID == "Starve")
                 {
                     __result = new TooltipInfo(
                         "Starved cards die upon the death of Famine. They are always Good.",
@@ -283,7 +270,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(194, 10, 10, 255)
                     );
                 }
-                if (linkID == "Block" || linkID == "Blocked")
+                if (linkID == "Block")
                 {
                     __result = new TooltipInfo(
                         "Block prevents interacting with a card.",
@@ -291,7 +278,7 @@ namespace Demon_Bluff_Mods;
                         new Color32(51, 50, 122, 255)
                     );
                 }
-                if (linkID =="Badly Poison" || linkID =="Badly Poisoned")
+                if (linkID == "Badly Poison")
                 {
                     __result = new TooltipInfo(
                         "Badly Poisoned cards, when they are killed, will kill another Good card.",
@@ -312,7 +299,7 @@ namespace Demon_Bluff_Mods;
                     __result = new TooltipInfo(
                      "Flawed disguises have something wrong with the card. For example: an incorrect name or card art.",
                     "Flawed",
-                new Color32(221, 2, 224, 255)
+                new Color32(158, 152, 130, 255)
                     );
                 }
         if (linkID == "Visitor")
@@ -320,7 +307,7 @@ namespace Demon_Bluff_Mods;
             __result = new TooltipInfo(
              "Visitors are on-pick cards. They are affected by On-Visit abilities.",
             "Visitor",
-        new Color32(221, 2, 224, 255)
+        new Color32(154, 196, 90, 255)
             );
         }
         if (linkID == "Non-Visitor")
@@ -328,7 +315,7 @@ namespace Demon_Bluff_Mods;
             __result = new TooltipInfo(
              "Non-Visitors are unaffected by On-Visit abilities.",
             "Non-Visitor",
-        new Color32(221, 2, 224, 255)
+        new Color32(196, 108, 90,255)
             );
         }
         if (linkID =="Weather")

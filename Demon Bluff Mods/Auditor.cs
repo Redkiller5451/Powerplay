@@ -59,12 +59,12 @@ public class Auditor : Demon
             affected[1].statuses.AddStatus(Audited.audited, charRef);
             affected[0].statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
             affected[1].statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
-            TurnIntoRepossessed(affected[2]);
+            TurnIntoRepossessed(affected[2],charRef);
 
         }
         //Taken from Wingidons Undying 
     }
-    private void TurnIntoRepossessed(Character affected)
+    private void TurnIntoRepossessed(Character affected, Character charRef)
     {
         //Code taken from Wingidon
         CharacterData[] allDatas = Il2CppSystem.Array.Empty<CharacterData>();

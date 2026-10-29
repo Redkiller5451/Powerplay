@@ -17,7 +17,7 @@ namespace Demon_Bluff_Mods
 
     public class Pacifist : Role
     {
-        Character chRef;
+        Character chRef = new Character();
         public Pacifist() : base(ClassInjector.DerivedConstructorPointer<Pacifist>())
         {
             ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
@@ -153,8 +153,7 @@ namespace Demon_Bluff_Mods
                 MelonLogger.Msg($"Paci picked characters: {chars[0].id} is the first");
                 bool protestOccured = true;
                 foreach (Character c in chars)
-                {
-                    MelonLogger.Msg($"Protest Loop");
+                {;
                     if (c.alignment == EAlignment.Evil)
                     {
                         onActed?.Invoke(GetInfo(charRef));
@@ -164,7 +163,7 @@ namespace Demon_Bluff_Mods
                 MelonLogger.Msg($"Checked Protest");
                 if (protestOccured)
                 {
-                    ShowGameMessage("<color=green>The Village is Safe!!</color>\n\nThe Cult Leader and its Neighbours were Good.", charRef);
+                    ShowGameMessage("<color=green>The Village is Safe!!</color>\n\nThe Pacifist pulled off their protest!", charRef);
 
                     GameObject winCon = GameObject.Find("Game/Gameplay/Content/WinConditions");
                     WinConditions winConditions = winCon.GetComponent<WinConditions>();

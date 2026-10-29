@@ -15,6 +15,7 @@ namespace Demon_Bluff_Mods
         public Archmage() : base(ClassInjector.DerivedConstructorPointer<Archmage>())
         {
             ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
+           
         }
         public Archmage(System.IntPtr ptr) : base(ptr)
         {
@@ -31,7 +32,7 @@ namespace Demon_Bluff_Mods
             if (trigger == ETriggerPhase.Start)
             {
                 SwapToCult();
-                CharacterData dataOfGrunt = null;
+                CharacterData dataOfGrunt = new CharacterData();
                 Il2CppSystem.Collections.Generic.List<Character> viableCharacters = Gameplay.CurrentCharacters;
                 CharacterData[] allDatas = Il2CppSystem.Array.Empty<CharacterData>();
                 var loadedCharList = Resources.FindObjectsOfTypeAll(Il2CppType.Of<CharacterData>());

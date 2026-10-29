@@ -92,7 +92,7 @@ public class CovenPreacher : Demon
 
             }
         }
-        for (int j = 0; j < allDatas.Length; j++)
+      /*  for (int j = 0; j < allDatas.Length; j++)
         {
             if (allDatas[j].characterId == "Slinger_POW")
             {
@@ -147,6 +147,14 @@ public class CovenPreacher : Demon
                 MafiaData.Add(allDatas[j]);
                 break;
             }
+        }*/
+        for (int j = 0; j < allDatas.Length; j++)
+        {
+            if (allDatas[j].characterId == "Magician_POW")
+            {
+                MafiaData.Add(allDatas[j]);
+                break;
+            }
         }
 
 
@@ -178,6 +186,10 @@ public class CovenPreacher : Demon
                 MafiaData.Remove(character1.dataRef);
             }
             if (character1.dataRef.characterId == "Dreamweaver_POW")
+            {
+                MafiaData.Remove(character1.dataRef);
+            }
+            if (character1.dataRef.characterId == "Magician_POW")
             {
                 MafiaData.Remove(character1.dataRef);
             }

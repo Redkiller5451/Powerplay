@@ -21,7 +21,7 @@ public class Vanished : Role
         {
             charRef.statuses.AddStatus(ECharacterStatus.Silenced, charRef);
             charRef.statuses.AddStatus(UO.UnknownObstacle, charRef);
-            GetClosestAlignment(charRef).statuses.statuses.Add(ECharacterStatus.Silenced);
+            GetClosestAlignment(charRef).statuses.AddStatus(ECharacterStatus.Silenced, charRef);
         }
     }
     public Character GetClosestAlignment(Character charRef)
@@ -147,15 +147,14 @@ public class Vanished : Role
             if (c.GetRegisterAlignment() == EAlignment.Good)
                 break;
         }
-        Character silenced = null;
         if (clockwiseNumber <= counterClockwiseNumber)
         {
             foreach (Character character in clockwise)
             {
                 if (character.alignment == EAlignment.Good)
                 {
-                    silenced = character;
-                    break;
+                    return character;
+      
                 }
             }
         }
@@ -165,12 +164,12 @@ public class Vanished : Role
             {
                 if (character.alignment == EAlignment.Good)
                 {
-                    silenced = character;
-                    break;
+                    return character;
+                  
                 }
             }
         }
-        return silenced;
+        return charRef;
     }
 
     public Vanished() : base(ClassInjector.DerivedConstructorPointer<Vanished>())

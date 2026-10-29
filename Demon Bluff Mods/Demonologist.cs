@@ -37,7 +37,15 @@ public class Demonologist : Role
         Il2CppSystem.Collections.Generic.List<string> subtypes = new();
         foreach (Character character in list1)
         {
-            subtypes.Add(SubTypes.GetString(SubTypes.GetESubType(character.dataRef)));
+            if (character.GetCharacterType() == ECharacterType.Outcast)
+            {
+                subtypes.Add(SubTypes.GetString(SubTypes.GetESubType(character.GetRegisterAs())));
+            }
+            else
+            {
+                subtypes.Add(SubTypes.GetString(SubTypes.GetESubType(character.dataRef)));
+            }
+            
 
         }
         if (0 == subtypes.Count)
@@ -46,21 +54,56 @@ public class Demonologist : Role
         }
         else if (1 == subtypes.Count)
         {
-            line += $"The Minions are composed of:\nOnly a {subtypes[0]}.";
+            Il2CppSystem.Collections.Generic.List<char> vowels = new();
+            vowels.Add('a');
+            vowels.Add('i');
+            vowels.Add('e');
+            vowels.Add('o');
+            vowels.Add('u');
+            line += $"The Minions are composed of:\nOnly ";
+            if (vowels.Contains(subtypes[0].ElementAt(0)))
+            {
+                line += $"an {subtypes[0]}.";
+            }
+            else
+            {
+                line += $"a {subtypes[0]}.";
+            }
         }
         else
         {
             line = "The Minions are composed of: ";
+            Il2CppSystem.Collections.Generic.List<char> vowels = new();
+            vowels.Add('a');
+            vowels.Add('i');
+            vowels.Add('e');
+            vowels.Add('o');
+            vowels.Add('u');
             foreach (string info in subtypes)
              {
 
                 if (subtypes.IndexOf(info) == subtypes.Count - 1)
                 {
-                     line += $"\nand a {info}.";
-                 }
+                    if (vowels.Contains(info.ElementAt(0)))
+                    {
+                        line += $"\nand an {info},";
+                    }
+                    else
+                    {
+                        line += $"\nand a {info},";
+                    }
+                }
                  else
                 {
-                    line += $"\na {info},";
+                    if (vowels.Contains(info.ElementAt(0)))
+                    {
+                        line += $"\nan {info},";
+                    }
+                    else
+                    {
+                        line += $"\na {info},";
+                    }
+        
                  }
 
 
@@ -115,21 +158,57 @@ public class Demonologist : Role
         }
         if (1 == subtypes.Count)
         {
-            line += $"The Minions are composed of:\nOnly a {subtypes[0]}.";
+            line += $"The Minions are composed of:\nOnly ";
+            Il2CppSystem.Collections.Generic.List<char> vowels = new();
+            vowels.Add('a');
+            vowels.Add('i');
+            vowels.Add('e');
+            vowels.Add('o');
+            vowels.Add('u');
+            line += $"The Minions are composed of:\nOnly ";
+            if (vowels.Contains(subtypes[0].ElementAt(0)))
+            {
+                line += $"an {subtypes[0]}.";
+            }
+            else
+            {
+                line += $"a {subtypes[0]}.";
+            }
         }
         else
         {
             line = "The Minions are composed of: ";
+            Il2CppSystem.Collections.Generic.List<char> vowels = new();
+            vowels.Add('a');
+            vowels.Add('i');
+            vowels.Add('e');
+            vowels.Add('o');
+            vowels.Add('u');
             foreach (string info in subtypes)
             {
 
                 if (subtypes.IndexOf(info) == subtypes.Count - 1)
                 {
-                    line += $"\nand a {info}.";
+                    if (vowels.Contains(info.ElementAt(0)))
+                    {
+                        line += $"\nand an {info},";
+                    }
+                    else
+                    {
+                        line += $"\nand a {info},";
+                    }
                 }
                 else
                 {
-                    line += $"\na {info},";
+                    if (vowels.Contains(info.ElementAt(0)))
+                    {
+                        line += $"\nan {info},";
+                    }
+                    else
+                    {
+                        line += $"\na {info},";
+                    }
+
                 }
 
 

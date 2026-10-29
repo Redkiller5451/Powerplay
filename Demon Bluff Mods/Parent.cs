@@ -16,7 +16,7 @@ public class Parent : Role
      * In case people are curious where I got the idea for this... I didn't make this! My father did! I literally just asked both my parents "What would you think a role called 'Parent'
      * would do" and he responded "They would do anything, including lie, to protect their child." And I stuck to that idea. Hence why Parent is unbluffable.
      */
-    Character isTheChild = null;
+    Character isTheChild = new Character();
     public Parent() : base(ClassInjector.DerivedConstructorPointer<Parent>())
     {
         ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
@@ -36,15 +36,15 @@ public class Parent : Role
     {
         if(isTheChild.dataRef.gender == EGender.Male)
         {
-            return new ActedInfo($"My son is a {isTheChild.dataRef.characterName}", null);
+            return new ActedInfo($"My son is the {isTheChild.dataRef.characterName}", null);
         }
         else if (isTheChild.dataRef.gender == EGender.Female)
         {
-            return new ActedInfo($"My daughter is a {isTheChild.dataRef.characterName}", null);
+            return new ActedInfo($"My daughter is the {isTheChild.dataRef.characterName}", null);
         }
         else
         {
-            return new ActedInfo($"My child is a {isTheChild.dataRef.characterName}", null);
+            return new ActedInfo($"My child is the {isTheChild.dataRef.characterName}", null);
         }
 
     }
@@ -52,15 +52,15 @@ public class Parent : Role
     {
         if (isTheChild.dataRef.gender == EGender.Male)
         {
-            return new ActedInfo($"My son is a {isTheChild.bluff.characterName}", null);
+            return new ActedInfo($"My son is the {isTheChild.bluff.characterName}", null);
         }
         else if (isTheChild.dataRef.gender == EGender.Female)
         {
-            return new ActedInfo($"My daughter is a {isTheChild.bluff.characterName}", null);
+            return new ActedInfo($"My daughter is the {isTheChild.bluff.characterName}", null);
         }
         else
         {
-            return new ActedInfo($"My child is a {isTheChild.bluff.characterName}", null);
+            return new ActedInfo($"My child is the {isTheChild.bluff.characterName}", null);
         } 
     }
     public override void Act(ETriggerPhase trigger, Character charRef)

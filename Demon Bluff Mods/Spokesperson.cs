@@ -1,13 +1,17 @@
 ﻿using Il2Cpp;
-using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.Injection;
 using Il2CppInterop.Runtime.InteropTypes;
+using Il2CppSoftMasking.Samples;
 using Il2CppSystem;
+using Il2CppSystem.Collections.Generic;
+using Il2CppSystem.Runtime.Serialization.Formatters.Binary;
 using MelonLoader;
 using System;
-using Il2CppSystem.Collections.Generic;
-using System.ComponentModel.Design;
 using UnityEngine;
+using static Il2Cpp.Interop;
+using static Il2CppRewired.Demos.CustomPlatform.MyPlatformControllerExtension;
+using static MelonLoader.MelonLaunchOptions;
+using static MelonLoader.Modules.MelonModule;
 
 namespace Demon_Bluff_Mods;
 [RegisterTypeInIl2Cpp]
@@ -71,6 +75,7 @@ public class Spokesperson : MafiaMember
         }
         if(trigger == ETriggerPhase.Night)
         {
+            //MelonLogger.Msg("Spokesperson killed");
             Il2CppSystem.Collections.Generic.List<Character> viableCharacters = Gameplay.CurrentCharacters;
             viableCharacters = Characters.Instance.FilterRealCharacterType(viableCharacters, ECharacterType.Outcast);
             viableCharacters = Characters.Instance.FilterDeadCharacters(viableCharacters);
@@ -90,11 +95,8 @@ public class Spokesperson : MafiaMember
         possibleCharacters = Characters.Instance.FilterHiddenCharacters(possibleCharacters);
         possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, ECharacterStatus.UnkillableByDemon);
         if (possibleCharacters.Count <= 0) { return; }
-        Characters.Instance.GetRandomAliveCharacter(possibleCharacters).KillByDemon(demonRef);
-    }
-
-    public override void BluffAct(ETriggerPhase trigger, Character charRef)
-    {
-
+        Character chara = Characters.Instance.GetRandomAliveCharacter(possibleCharacters);
+        chara.KillByDemon(demonRef);
+        chara.statuses.AddStatus(Kills.mafiaKill, demonRef);
     }
 }

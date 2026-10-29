@@ -18,7 +18,7 @@ namespace Demon_Bluff_Mods;
 [RegisterTypeInIl2Cpp]
 public class Pirate : Neutrals
 {
-    Character dueledCharacter = null;
+    Character dueledCharacter;
     public override void Act(ETriggerPhase trigger, Character charRef)
     {
         if (trigger == ETriggerPhase.Start)
@@ -52,6 +52,7 @@ public class Pirate : Neutrals
             else
             {
                 dueledCharacter.KillByDemon(charRef);
+                dueledCharacter.statuses.AddStatus(Kills.pirateKill, charRef);
                 onActed?.Invoke(new ActedInfo($"I have successfully plundered #{dueledCharacter.id}", duelList));
             }
         }

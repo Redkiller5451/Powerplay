@@ -40,7 +40,7 @@ namespace Demon_Bluff_Mods
                 Il2CppSystem.Collections.Generic.List<Character> allChars = Gameplay.CurrentCharacters;
                 allChars = Characters.Instance.FilterAlignmentCharacters(allChars, EAlignment.Good);
                 Character c = allChars[UnityEngine.Random.Range(0, allChars.Count)];
-                c.statuses.statuses.Add(Dreamweaved.Dreamweave);
+                c.statuses.AddStatus(Dreamweaved.Dreamweave, charRef);
                 c.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 MelonLogger.Msg($"Dreamweaved #{c.id}");
             }

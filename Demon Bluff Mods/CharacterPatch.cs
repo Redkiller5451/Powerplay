@@ -67,9 +67,6 @@ public static class Patch
             if (__instance.statuses.Contains(Protected.protect))
             {
                 MelonLogger.Msg("Blocked protected kill 1");
-                __instance.revealed = false;
-               // __instance.KillProtected();
-                __instance.revealed = false;
                 __instance.chName.text = __instance.dataRef.name.ToUpper();
                 return false;
             }

@@ -21,6 +21,7 @@ public class Washerwoman : Role // Druid :
     public Washerwoman() : base(ClassInjector.DerivedConstructorPointer<Washerwoman>())
     {
         ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
+        chRef = new Character();
         action1 = new System.Action(CharacterPicked);
         action2 = new System.Action(StopPick);
         action3 = new System.Action(CharacterPickedDrunk);
@@ -28,14 +29,13 @@ public class Washerwoman : Role // Druid :
     public Washerwoman(System.IntPtr ptr) : base(ptr)
     {
         ClassInjector.DerivedConstructorBody(this);
+        chRef = new Character();
         action1 = new System.Action(CharacterPicked);
         action2 = new System.Action(StopPick);
         action3 = new System.Action(CharacterPickedDrunk);
     }
     public override string Description
         => "Pick 2 players. Learn which Outsider is among them (if any)";
-
-    string drunkId = "Drunk_15369527";
 
     public override ActedInfo GetInfo(Character charRef)
     {

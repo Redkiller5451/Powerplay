@@ -56,6 +56,7 @@ namespace Demon_Bluff_Mods
         }
         public override void Act(ETriggerPhase trigger, Character charRef)
         {
+            if (charRef.state == ECharacterState.Dead) return;
             if (trigger == ETriggerPhase.Day)
             {
                 Il2CppSystem.Collections.Generic.List<Character> possibleCharacters = new();

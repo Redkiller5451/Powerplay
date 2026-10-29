@@ -52,7 +52,7 @@ namespace Demon_Bluff_Mods
                     list1.Remove(charRef);
                     int randomIndex = UnityEngine.Random.Range(0, list1.Count);
                     random = list1[randomIndex];
-                    random.statuses.AddStatus(Protected.protect, random);
+                    random.statuses.AddStatus(Protected.protect, charRef);
                     
                 }
                     

@@ -45,7 +45,7 @@ namespace Demon_Bluff_Mods
             if (unrevealedCharacters.Count > 0)
             {
                 Character targetChar = unrevealedCharacters[UnityEngine.Random.RandomRangeInt(0, unrevealedCharacters.Count)];
-                targetChar.statuses.AddStatus(ECharacterStatus.KilledByEvil, charRef);
+                targetChar.statuses.AddStatus(Kills.slingerKill, charRef);
                 targetChar.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
                 targetChar.KillByDemon(charRef);
                 charRef.statuses.statuses.Add(Rbed.silentRB);

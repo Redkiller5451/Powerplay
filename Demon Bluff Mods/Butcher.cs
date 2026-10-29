@@ -67,7 +67,7 @@ public static class ButcherPatch
                     int randomIndex = UnityEngine.Random.Range(0, list1.Count);
                     Character random = list1[randomIndex];
                     random.KillByDemon(__instance);
-                    random.statuses.AddStatus(ECharacterStatus.KilledByEvil, __instance);
+                    random.statuses.AddStatus(Kills.balancerKill, __instance);
                     random.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, __instance);
                     random.KillByDemon(__instance);
                     Health health = PlayerController.PlayerInfo.health;

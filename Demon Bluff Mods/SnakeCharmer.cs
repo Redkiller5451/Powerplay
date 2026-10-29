@@ -65,7 +65,7 @@ public class SnakeCharmer : Role
             return;
         }
     }
-    private CharacterData GetFlutistData()
+    private CharacterData? GetFlutistData()
     {
         CharacterData[] allDatas = Il2CppSystem.Array.Empty<CharacterData>();
         var loadedCharList = Resources.FindObjectsOfTypeAll(Il2CppType.Of<CharacterData>());

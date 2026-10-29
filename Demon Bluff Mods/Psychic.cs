@@ -201,25 +201,17 @@ namespace Demon_Bluff_Mods
         public override void Act(ETriggerPhase trigger, Character charRef)
         {
             if (charRef.GetState() == ECharacterState.Dead) return;
-                if (trigger == BluffsActivationAtNight.NightAct)
+                if (trigger == ETriggerPhase.Night)
             {
-                if (nightCount == 0)
-                {
-                    nightCount++;
-                    return;
-                }
                 nightCount++;
-
-                if (charRef.revealed)
-                {
-
+                backupInfo.Add(GetInfo(charRef));
+               
+            }
+            if(trigger == BluffsActivationAtNight.NightAct && charRef.revealed)
+            {
                     onActed.Invoke(GetInfo(charRef));
                     onActed.Invoke(new ActedInfo(MakeInfo()));
-                }
-                else
-                {
-                    backupInfo.Add(GetInfo(charRef));
-                }
+           
             }
             if (trigger == ETriggerPhase.Day)
             {

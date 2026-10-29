@@ -97,14 +97,20 @@ public class Doomsayer : Neutrals
                     list3.Remove(random);
                     }
                 if (list2.Count > 0)
+                {
                     list2[0].KillByDemon(charRef);
+                    list2[0].statuses.AddStatus(Kills.doomKill, charRef);
+                }
+                    
                 else
                 {
                     onActed?.Invoke(new ActedInfo("There is noone else to doom!"));
                     charRef.dataRef.picking = false;
                 }
-                if (list2.Count > 1)
+                if (list2.Count > 1) { 
                     list2[1].KillByDemon(charRef);
+                    list2[1].statuses.AddStatus(Kills.doomKill, charRef);
+                }
                 else
                 {
                     onActed?.Invoke(new ActedInfo("There is noone else to doom!"));

@@ -37,7 +37,7 @@ namespace Demon_Bluff_Mods
             public ECircleSide sideEvil;
             public ECircleSide sideOutcast;
             public ECircleSide sideVillager;
-            public Il2CppSystem.Collections.Generic.List<Character> characters = new Il2CppSystem.Collections.Generic.List<Character>();
+            public ECircleSide weightedSide;
         }
 
         public override ActedInfo GetInfo(Character charRef)
@@ -46,7 +46,7 @@ namespace Demon_Bluff_Mods
 
             string info = ConjourInfo(infos, charRef);
 
-            ActedInfo newInfo = new ActedInfo(info, infos.characters);
+            ActedInfo newInfo = new ActedInfo(info);
             return newInfo;
         }
 
@@ -67,7 +67,7 @@ namespace Demon_Bluff_Mods
 
             string info = ConjourInfo(infos, charRef);
 
-            ActedInfo newInfo = new ActedInfo(info, infos.characters);
+            ActedInfo newInfo = new ActedInfo(info);
             return newInfo;
         }
 
@@ -188,9 +188,11 @@ namespace Demon_Bluff_Mods
             }
             ECircleSide unevenSide = whoIsMoreUneven(infos);
             if (unevenSide == ECircleSide.Left)
-                infos.characters = leftChars;
+                infos.weightedSide = ECircleSide.Left;
             if (unevenSide == ECircleSide.Right)
-                infos.characters = rightChars;
+                infos.weightedSide = ECircleSide.Right;
+            if (unevenSide == ECircleSide.Both)
+                infos.weightedSide = ECircleSide.Both;
 
             return infos;
         }
@@ -220,16 +222,12 @@ namespace Demon_Bluff_Mods
         public string ConjourInfo(NoblewomanInfo infos, Character charRef)
         {
             string info = "";
-            if (infos.sideEvil!=ECircleSide.Both)
-                info += $"Evils are horrifically asymmetrical!\n";
-            if (infos.sideOutcast != ECircleSide.Both)
-                info += $"Outcasts are horrifically asymmetrical!\n";
-            if (infos.sideVillager != ECircleSide.Both)
-                info += $"Villagers are horrifically asymmetrical!\n";
-            if(info.Length == 0)
-            {
-                info = "The Town is in perfect symmetry!";
-            }
+            if (infos.weightedSide == ECircleSide.Left)
+                info = "The imbalance tips to the Left!";
+            else if (infos.weightedSide == ECircleSide.Right)
+                info = "The imbalance tips to the Right!";
+            else
+                info = "The village is in perfect balance!";
             return info;
         }
     }

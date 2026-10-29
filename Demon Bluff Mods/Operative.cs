@@ -145,7 +145,7 @@ namespace Demon_Bluff_Mods
 
                 List<string> infoList = new List<string>();
 
-                info += "found evidence of ";
+                info += "evidence of ";
                 if (perjury)
                     infoList.Add("Perjury");
                 if (falseIdentity)

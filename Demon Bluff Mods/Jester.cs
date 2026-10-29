@@ -31,6 +31,7 @@ namespace Demon_Bluff_Mods
                     int randomIndex = UnityEngine.Random.Range(0, list1.Count);
                     Character random = list1[randomIndex];
                     random.KillByDemon(charRef);
+                    random.statuses.AddStatus(Kills.courtFoolKill, charRef);
                 }
                 else
                 {
@@ -44,6 +45,7 @@ namespace Demon_Bluff_Mods
                     Character random = list1[randomIndex];
                     random.KillByDemon(charRef);
                     random.statuses.AddStatus(ECharacterStatus.MessedUpByEvil, charRef);
+                    random.statuses.AddStatus(Kills.courtFoolKill, charRef);
                 }
             }
         }

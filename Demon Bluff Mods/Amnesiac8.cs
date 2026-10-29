@@ -15,7 +15,7 @@ namespace Demon_Bluff_Mods;
 [RegisterTypeInIl2Cpp]
 public class Amnesiac8Pick : Role
 {
-    Character chRef;
+    Character chRef = new Character();
     public Amnesiac8Pick() : base(ClassInjector.DerivedConstructorPointer<Amnesiac8Pick>())
     {
         ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);

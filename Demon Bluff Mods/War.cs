@@ -9,6 +9,7 @@ using System;
 using System.ComponentModel.Design;
 using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
+using Il2CppInterop.Runtime.InteropTypes.Arrays;
 
 
 namespace Demon_Bluff_Mods;
@@ -53,7 +54,6 @@ public class War : Demon
         if (trigger == ETriggerPhase.Init)
         {
             DjinnPOW.Jinx("War");
-
         }
         //CODE STEALING: credit to TheCaldo
         if (trigger == ETriggerPhase.Night)

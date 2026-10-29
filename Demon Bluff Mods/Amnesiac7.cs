@@ -15,7 +15,7 @@ namespace Demon_Bluff_Mods;
 [RegisterTypeInIl2Cpp]
 public class Amnesiac7Pick : Role
 {
-    Character chRef;
+    Character chRef = new Character();
     public Amnesiac7Pick() : base(ClassInjector.DerivedConstructorPointer<Amnesiac7Pick>())
     {
         ClassInjector.DerivedConstructorBody((Il2CppObjectBase)this);
@@ -108,7 +108,7 @@ public class Amnesiac7Pick : Role
 
         Il2CppSystem.Collections.Generic.List<Character> myList = (Gameplay.CurrentCharacters);
         myList = CharactersHelper.GetSortedListWithCharacterFirst(myList, picked);
-        Character closestDisguised = null;
+        Character? closestDisguised = null;
         myList.RemoveAt(0);
         for (int i = 0; i < myList.Count; i++)
         {
@@ -147,7 +147,7 @@ public class Amnesiac7Pick : Role
 
         Il2CppSystem.Collections.Generic.List<Character> myList = (Gameplay.CurrentCharacters);
         myList = CharactersHelper.GetSortedListWithCharacterFirst(myList, picked);
-        Character closestDisguised = null;
+        Character? closestDisguised = null;
         myList.RemoveAt(0);
         for (int i = 0; i < myList.Count; i++)
         {

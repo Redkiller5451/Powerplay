@@ -49,7 +49,7 @@ namespace Demon_Bluff_Mods
                 Characters instance = Characters.Instance;
                 Il2CppSystem.Collections.Generic.List<Character> list1 = (Gameplay.CurrentCharacters);
                 list1 = Characters.Instance.FilterRealCharacterType(list1, ECharacterType.Minion);
-
+                list1 = Characters.Instance.FilterAliveCharacters(list1);
                 string line;
                 if (list1.Count > 0)
                 {

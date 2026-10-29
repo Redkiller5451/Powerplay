@@ -45,7 +45,9 @@ public class MafiaLeader : Demon
         possibleCharacters = Characters.Instance.FilterHiddenCharacters(possibleCharacters);
         possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, ECharacterStatus.UnkillableByDemon);
         if (possibleCharacters.Count <= 0) { return; }
-        Characters.Instance.GetRandomAliveCharacter(possibleCharacters).KillByDemon(demonRef);
+        Character chara = Characters.Instance.GetRandomAliveCharacter(possibleCharacters);
+        chara.KillByDemon(demonRef);
+        chara.statuses.AddStatus(Kills.mafiaKill, demonRef);
     }
     public void KillRandom(Character demonRef)
     {
@@ -55,7 +57,10 @@ public class MafiaLeader : Demon
         possibleCharacters = Characters.Instance.FilterHiddenCharacters(possibleCharacters);
         possibleCharacters = Characters.Instance.FilterCharacterMissingStatus(possibleCharacters, ECharacterStatus.UnkillableByDemon);
         if (possibleCharacters.Count == 0) { return; }
-        Characters.Instance.GetRandomAliveCharacter(possibleCharacters).KillByDemon(demonRef);
+        Character chara = Characters.Instance.GetRandomAliveCharacter(possibleCharacters);
+        chara.KillByDemon(demonRef) ;
+        chara.statuses.AddStatus(Kills.mafiaKill,demonRef);
+        
     }
     public override CharacterData GetBluffIfAble(Character charRef)
     {
@@ -64,8 +69,6 @@ public class MafiaLeader : Demon
 
         return bluff;
     }
-
-    CharacterData pickedCharacterPrevData;
     public void SwapToGrunt()
     {
         Il2CppSystem.Collections.Generic.List<Character> viableCharacters = Gameplay.CurrentCharacters;
@@ -207,7 +210,7 @@ public class MafiaLeader : Demon
         Il2CppSystem.Collections.Generic.List<Character> allCharacters = Gameplay.CurrentCharacters;
         foreach (Character character in allCharacters)
         {
-            character.statuses.AddStatus(Muddling.hiddenStatus, charRef);
+            character.statuses.AddStatus(Muddling.hiddenStatusMafia, character);
         }
     }
    

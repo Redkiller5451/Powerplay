@@ -25,7 +25,7 @@ public class Industrialist : Role
             list1 = Characters.Instance.FilterAlignmentCharacters(list1, EAlignment.Good);
             list1.Remove(charRef);
             int randomIndex = UnityEngine.Random.Range(0, list1.Count);
-            list1[randomIndex].statuses.AddStatus(Mad.mad2, list1[randomIndex]);
+            list1[randomIndex].statuses.AddStatus(Mad.mad2, charRef);
         }
         if (trigger == ETriggerPhase.Day)
         {
