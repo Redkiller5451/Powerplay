@@ -1005,7 +1005,29 @@ public class Main : MelonMod
         jailor.additionalFlavorTexts[0] = jailor.flavorText;
         jailor.gender = EGender.Female;
 
-       
+        Il2Cpp.CharacterData trickster = new Il2Cpp.CharacterData();
+        trickster.role = new Trickster();
+        trickster.name = "Trickster";
+        trickster.characterName = "Trickster";
+        trickster.description = $"<b>On pick:</b>\nChoose 1 card. If they are a killing subtype, they and myself die.";
+        trickster.flavorText = "\"Sacrifices himself for the \"greater good\"\n... whatever that's supposed to mean.\"";
+        trickster.hints = "I cannot be Evil";
+        trickster.ifLies = "If they are NOT a killing subtype, they and myself die.";
+        trickster.notes = "";
+        trickster.picking = true;
+        trickster.startingAlignment = EAlignment.Good;
+        trickster.type = ECharacterType.Villager;
+        trickster.abilityUsage = EAbilityUsage.Once;
+        trickster.bluffable = true;
+        trickster.characterId = "Trickster_POW";
+        trickster.artBgColor = new Color(0.111f, 0.0833f, 0.1415f);
+        trickster.cardBgColor = new Color(0.26f, 0.1519f, 0.3396f);
+        trickster.cardBorderColor = new Color(0.7133f, 0.339f, 0.8679f);
+        trickster.color = new Color(1f, 0.935f, 0.7302f);
+        trickster.additionalFlavorTexts = new Il2CppStringArray(1);
+        trickster.additionalFlavorTexts[0] = trickster.flavorText;
+        trickster.gender = EGender.Male;
+
         Il2Cpp.CharacterData choirboy = new Il2Cpp.CharacterData();
         choirboy.role = new ChoirBoy();
         choirboy.name = "Royal Knight";
@@ -3100,7 +3122,7 @@ public class Main : MelonMod
         {
 
             ScriptInfo script = scriptData.scriptInfo;
-           /*addRole(script.startingTownsfolks, official);
+           addRole(script.startingTownsfolks, official);
            int randomAmountOfPilgrim = UnityEngine.Random.Range(1, 5);
             int count = 0;
             while (count <= randomAmountOfPilgrim)
@@ -3111,7 +3133,8 @@ public class Main : MelonMod
              addRole(script.startingTownsfolks, parent);
               addRole(script.startingTownsfolks, dep);
               addRole(script.startingTownsfolks, oracle);
-              addRole(script.startingTownsfolks, vigilante);
+            addRole(script.startingTownsfolks, trickster);
+            addRole(script.startingTownsfolks, vigilante);
               addRole(script.startingTownsfolks, admi);
               addRole(script.startingTownsfolks, guard);
               addRole(script.startingTownsfolks, sailor);
@@ -3136,9 +3159,9 @@ public class Main : MelonMod
               addRole(script.startingTownsfolks, lookout);
               addRole(script.startingTownsfolks, psy);
              addRole(script.startingTownsfolks, crus);
-             addRole(script.startingTownsfolks, rehab);*/
+             addRole(script.startingTownsfolks, rehab);
             addRole(script.startingTownsfolks, fighter);
-            //addRole(script.startingTownsfolks, spearman);
+            addRole(script.startingTownsfolks, spearman);
 
             int randomAmountOfOutlier = UnityEngine.Random.Range(1,4);
             int count2 = 0;

@@ -324,7 +324,7 @@ namespace Demon_Bluff_Mods
             list.Add("Demonologist_POW"); list.Add("Mirrorman_POW");
             list.Add("Abomination_LRZH"); list.Add("Snitch_LRZH");
             list.Add("Sweetheart_LRZH"); list.Add("Joker_TST");
-            list.Add("Plaguebearer_TST");
+            list.Add("Plaguebearer_TST"); list.Add("Exorcist_WING");
             return list.Contains(id);
         }
         private static bool IsOK(CharacterData charRef)
@@ -381,7 +381,8 @@ namespace Demon_Bluff_Mods
             list.Add("Clown_LRZH");
             list.Add("Dominion Ambassador_LRZH");
             list.Add("Wraith_LRZH"); list.Add("Illusionist_TST");
-            list.Add("Shroud_TST");
+            list.Add("Shroud_TST"); list.Add("Dipsomaniac_WING");
+            list.Add("Shapeshifter_WING");
             return list.Contains(id);
         }
         private static bool IsMU(CharacterData charRef)
